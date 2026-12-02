@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "415034237448",
+    "project_id": "feri-thrift",
+    "storage_bucket": "feri-thrift.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415034237448:android:82347e4e2eaa2aea9b67bd",
+        "android_client_info": {
+          "package_name": "com.example.feri_thrift"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAoaG_Gaa3s_YceMhBIj0akWlEHlEbRJA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
