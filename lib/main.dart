@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:feri_thrift/view/Dashboard/ban_abusive.dart';
+
+import 'view/authentication/forgot_password_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,18 +11,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AdminUserDetailsScreen(
-        user: {
-          "name": "Pemba Sherpa",
-          "username": "@pemba_ktm",
-          "role": "Buyer & Seller",
-          "status": "Active",
-          "banReason": "",
-        },
-        onUserUpdated: () {},
-      ),
+      home: ForgotPasswordScreen(),
     );
   }
 }
