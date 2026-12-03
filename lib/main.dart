@@ -1,3 +1,4 @@
+import 'package:feri_thrift/view/home/home%20page%20.dart';
 import 'package:flutter/material.dart';
 import 'view/authentication/signup_page.dart';
 
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SignupScreen(),
+      home: (),
     );
   }
 }
