@@ -21,6 +21,26 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
     '1 Year',
   ];
 
+  final List<double> _salesData = [
+    65,
+    80,
+    55,
+    95,
+    78,
+    110,
+    88,
+  ];
+
+  final List<String> _days = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -112,6 +132,14 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 28),
+              _buildSectionTitle(
+                'Sales Performance',
+                'Weekly sales overview',
+              ),
+              const SizedBox(height: 18),
+              _buildSalesChart(),
+              const SizedBox(height: 25),
             ],
           ),
         ),
@@ -250,6 +278,77 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
                 ),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // SALES CHART
+  Widget _buildSalesChart() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.chip),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Weekly Activity',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            height: 140,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: List.generate(
+                _salesData.length,
+                    (index) {
+                  final value = _salesData[index];
+                  final heightFactor = value / 120;
+
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: 25,
+                        height: 110 * heightFactor,
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              AppColors.primary,
+                              AppColors.accent,
+                            ],
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                          ),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _days[index],
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
         ],
       ),
