@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
 
 import 'package:feri_thrift/view/Dashboard/seller/Analytics/seller_analytics_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/escorw/seller_escrow_screen.dart';
 
 class EarningsScreen extends StatefulWidget {
   const EarningsScreen({super.key});
@@ -12,6 +13,9 @@ class EarningsScreen extends StatefulWidget {
 
 class _EarningsScreenState extends State<EarningsScreen> {
   final double _availablePayout = 18725;
+  final double _totalRevenue = 24500;
+  final double _escrowHeld = 4000;
+  final double _platformFeesPaid = 1775;
 
   void _showWithdrawModal() {
     final TextEditingController amountController = TextEditingController(
@@ -287,6 +291,134 @@ class _EarningsScreenState extends State<EarningsScreen> {
     );
   }
 
+  Widget _buildBreakdownCards() {
+    return Row(
+      children: [
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SellerEscrowScreen(),
+                ),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.chip),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.lock_clock_outlined,
+                        size: 16,
+                        color: AppColors.accent,
+                      ),
+                      SizedBox(width: 6),
+                      Text(
+                        'Escrow Held',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.muted,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Rs. ${_escrowHeld.toStringAsFixed(0)}',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  const Text(
+                    '2 orders pending delivery',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SellerAnalyticsScreen(),
+                ),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.chip),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.pie_chart_outline,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
+                      SizedBox(width: 6),
+                      Text(
+                        'Total Revenue',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.muted,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Rs. ${_totalRevenue.toStringAsFixed(0)}',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Fee: Rs. ${_platformFeesPaid.toStringAsFixed(0)} (5%)',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -343,6 +475,8 @@ class _EarningsScreenState extends State<EarningsScreen> {
               ),
               const SizedBox(height: 16),
               _buildEarningsBanner(),
+              const SizedBox(height: 16),
+              _buildBreakdownCards(),
             ],
           ),
         ),
