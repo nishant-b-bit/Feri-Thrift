@@ -496,7 +496,7 @@ class WishlistProductCard extends StatelessWidget {
                 // SOLD OUT OVERLAY
                 if (!available)
                   Container(
-                    color: Colors.black.withOpacity(0.40),
+                    color: Colors.black.withValues(alpha: 0.40),
                     child: const Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,

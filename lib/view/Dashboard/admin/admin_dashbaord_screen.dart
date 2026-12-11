@@ -475,7 +475,7 @@ class _AdminDashboardScreenState
 
                   Navigator.pop(dialogContext);
 
-                  ScaffoldMessenger.of(this.context).showSnackBar(
+                  ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text("Seller approved (demo only)."),
                     ),
@@ -534,7 +534,7 @@ class _AdminDashboardScreenState
               ),
               onPressed: () {
                 if (controller.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(this.context).showSnackBar(
+                  ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text("Enter a rejection reason."),
                     ),

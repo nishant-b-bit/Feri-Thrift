@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 const Color _darkGreen = Color(0xFF063D2D);
 const Color _background = Color(0xFFF8F9F2);
-const Color _softGreen = Color(0xFFE5F0E8);
 const Color _border = Color(0xFFECEDE6);
 
 class OrderTrackingScreen extends StatefulWidget {
@@ -267,7 +266,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     width: 88,
                     height: 100,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (context, error, stackTrace) => Container(
                       width: 88,
                       height: 100,
                       color: const Color(0xFFE9E8DE),
