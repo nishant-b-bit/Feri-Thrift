@@ -8,11 +8,19 @@ class SellerAnalyticsScreen extends StatefulWidget {
   const SellerAnalyticsScreen({super.key});
 
   @override
-  State<SellerAnalyticsScreen> createState() =>
-      _SellerAnalyticsScreenState();
+  State<SellerAnalyticsScreen> createState() => _SellerAnalyticsScreenState();
 }
 
 class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
+  String _selectedRange = '30 Days';
+
+  final List<String> _ranges = [
+    '7 Days',
+    '30 Days',
+    '3 Months',
+    '1 Year',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,9 +66,50 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [],
+            children: [
+              _buildDateFilter(),
+            ],
           ),
         ),
+      ),
+    );
+  }
+
+  // DATE FILTER
+  Widget _buildDateFilter() {
+    return SizedBox(
+      height: 40,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: _ranges.length,
+        itemBuilder: (context, index) {
+          final range = _ranges[index];
+          final isSelected = range == _selectedRange;
+
+          return Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: ChoiceChip(
+              label: Text(
+                range,
+                style: TextStyle(
+                  color: isSelected ? Colors.white : AppColors.primary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+              selected: isSelected,
+              selectedColor: AppColors.primary,
+              backgroundColor: AppColors.card,
+              onSelected: (value) {
+                if (value) {
+                  setState(() {
+                    _selectedRange = range;
+                  });
+                }
+              },
+            ),
+          );
+        },
       ),
     );
   }
