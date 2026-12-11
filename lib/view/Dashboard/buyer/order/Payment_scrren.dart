@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import '../../../constants/colors.dart';
+import '../../../../constants/colors.dart';
 
 class PaymentSuccessScreen extends StatelessWidget {
   final String orderId;
