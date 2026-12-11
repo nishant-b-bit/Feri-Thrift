@@ -3,6 +3,25 @@ import 'package:feri_thrift/constants/colors.dart';
 
 import 'package:feri_thrift/view/Dashboard/seller/Analytics/seller_analytics_screen.dart';
 import 'package:feri_thrift/view/Dashboard/seller/escorw/seller_escrow_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Order/seller_orders_screen.dart';
+
+class TransactionModel {
+  final String id;
+  final String title;
+  final String date;
+  final double amount;
+  final String status;
+  final bool isCredit;
+
+  TransactionModel({
+    required this.id,
+    required this.title,
+    required this.date,
+    required this.amount,
+    required this.status,
+    required this.isCredit,
+  });
+}
 
 class EarningsScreen extends StatefulWidget {
   const EarningsScreen({super.key});
@@ -16,6 +35,49 @@ class _EarningsScreenState extends State<EarningsScreen> {
   final double _totalRevenue = 24500;
   final double _escrowHeld = 4000;
   final double _platformFeesPaid = 1775;
+
+  final List<TransactionModel> _transactions = [
+    TransactionModel(
+      id: 'TXN-904',
+      title: 'Sale Payout: Vintage Denim Jacket (FT-1042)',
+      date: 'Today, 2:15 PM',
+      amount: 2200,
+      status: 'Escrow Held',
+      isCredit: true,
+    ),
+    TransactionModel(
+      id: 'TXN-902',
+      title: 'Bank Withdrawal to Global IME Bank',
+      date: '01 Dec 2026',
+      amount: 7500,
+      status: 'Completed',
+      isCredit: false,
+    ),
+    TransactionModel(
+      id: 'TXN-889',
+      title: 'Sale Payout: Wool Sweater (FT-1039)',
+      date: '29 Nov 2026',
+      amount: 1500,
+      status: 'Released',
+      isCredit: true,
+    ),
+    TransactionModel(
+      id: 'TXN-874',
+      title: 'Sale Payout: Leather Boots (FT-1031)',
+      date: '24 Nov 2026',
+      amount: 3400,
+      status: 'Released',
+      isCredit: true,
+    ),
+    TransactionModel(
+      id: 'TXN-850',
+      title: 'Feri Thrift Platform Fee (5%)',
+      date: '24 Nov 2026',
+      amount: 170,
+      status: 'Deducted',
+      isCredit: false,
+    ),
+  ];
 
   void _showWithdrawModal() {
     final TextEditingController amountController = TextEditingController(
