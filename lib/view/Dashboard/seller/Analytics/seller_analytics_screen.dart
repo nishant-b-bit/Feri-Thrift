@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/constants/app_image.dart';
 
 import 'package:feri_thrift/view/Dashboard/seller/Earnings/earnings_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Settings/smart_price_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Listing/my_listing_screen.dart';
 
 class SellerAnalyticsScreen extends StatefulWidget {
   const SellerAnalyticsScreen({super.key});
@@ -88,6 +91,8 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildDateFilter(),
+              const SizedBox(height: 22),
+              _buildAIRecommendation(),
               const SizedBox(height: 24),
               _buildSectionTitle(
                 'Store Performance',
@@ -139,6 +144,61 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
               ),
               const SizedBox(height: 18),
               _buildSalesChart(),
+              const SizedBox(height: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Top Performing Items',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MyListingScreen(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      'View All',
+                      style: TextStyle(
+                        color: AppColors.accent,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _buildTopProductItem(
+                image: AppImage.jacket,
+                name: 'Vintage Denim Jacket',
+                views: '245 views',
+                sales: '12 sales',
+                price: 'Rs. 2,400',
+              ),
+              const SizedBox(height: 12),
+              _buildTopProductItem(
+                image: AppImage.floralDress,
+                name: 'Floral Summer Dress',
+                views: '189 views',
+                sales: '9 sales',
+                price: 'Rs. 1,500',
+              ),
+              const SizedBox(height: 12),
+              _buildTopProductItem(
+                image: AppImage.leatherBoots,
+                name: 'Classic Leather Boots',
+                views: '156 views',
+                sales: '7 sales',
+                price: 'Rs. 3,200',
+              ),
               const SizedBox(height: 25),
             ],
           ),
@@ -348,6 +408,178 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
                   );
                 },
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // AI RECOMMENDATION
+  Widget _buildAIRecommendation() {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const SmartPriceScreen(),
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: AppColors.accent.withValues(alpha: 0.4),
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: 0.15),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.auto_awesome,
+                color: AppColors.accent,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'AI Growth Recommendation',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(height: 5),
+                  Text(
+                    'Your Jackets & Outerwear category is getting '
+                        '45% more views on weekends. Tap to open Smart Price rules!',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.muted,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.arrow_forward_ios,
+              color: AppColors.accent,
+              size: 15,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // TOP PRODUCT ITEM
+  Widget _buildTopProductItem({
+    required String image,
+    required String name,
+    required String views,
+    required String sales,
+    required String price,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: AppColors.chip),
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              image,
+              width: 65,
+              height: 65,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  width: 65,
+                  height: 65,
+                  color: AppColors.chip,
+                  child: const Icon(
+                    Icons.image_not_supported_outlined,
+                    color: AppColors.muted,
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.visibility_outlined,
+                      size: 13,
+                      color: AppColors.muted,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      views,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.muted,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Icon(
+                      Icons.shopping_bag_outlined,
+                      size: 13,
+                      color: AppColors.muted,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      sales,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.muted,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  price,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.accent,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
