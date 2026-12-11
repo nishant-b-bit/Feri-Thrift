@@ -1,4 +1,10 @@
+
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'chat_media_service.dart';
 
 const Color _chatGreen = Color(0xFF063D2D);
 const Color _chatBackground = Color(0xFFF8F9F2);
@@ -12,6 +18,8 @@ class InAppChatScreen extends StatefulWidget {
 }
 
 class _InAppChatScreenState extends State<InAppChatScreen> {
+  final TextEditingController searchController = TextEditingController();
+
   final List<Map<String, dynamic>> conversations = [
     {
       'name': 'Aarav Vintage',
@@ -49,13 +57,28 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
   ];
 
   @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final filteredConversations = conversations.where((chat) {
+      final query = searchController.text.toLowerCase();
+
+      return chat['name'].toString().toLowerCase().contains(query) ||
+          chat['product'].toString().toLowerCase().contains(query) ||
+          chat['username'].toString().toLowerCase().contains(query);
+    }).toList();
+
     return Scaffold(
       backgroundColor: _chatBackground,
       body: SafeArea(
         child: Column(
           children: [
             _header(context),
+
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
@@ -89,12 +112,19 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 6),
+
                   const Text(
                     'A little conversation goes a long way.',
-                    style: TextStyle(fontSize: 14, color: Colors.black54),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.black54,
+                    ),
                   ),
+
                   const SizedBox(height: 20),
+
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
@@ -102,16 +132,23 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: _chatBorder),
                     ),
-                    child: const TextField(
-                      decoration: InputDecoration(
-                        icon: Icon(Icons.search, color: Colors.black45),
+                    child: TextField(
+                      controller: searchController,
+                      onChanged: (_) => setState(() {}),
+                      decoration: const InputDecoration(
+                        icon: Icon(
+                          Icons.search,
+                          color: Colors.black45,
+                        ),
                         hintText: 'Search conversations',
                         hintStyle: TextStyle(fontSize: 13),
                         border: InputBorder.none,
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 22),
+
                   const Text(
                     'YOUR CONVERSATIONS',
                     style: TextStyle(
@@ -121,9 +158,24 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                       letterSpacing: 1,
                     ),
                   ),
+
                   const SizedBox(height: 10),
-                  ...conversations.map(_conversationTile),
+
+                  if (filteredConversations.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 30),
+                      child: Center(
+                        child: Text(
+                          'No conversations found.',
+                          style: TextStyle(color: Colors.black54),
+                        ),
+                      ),
+                    )
+                  else
+                    ...filteredConversations.map(_conversationTile),
+
                   const SizedBox(height: 18),
+
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
@@ -133,7 +185,10 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                     child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.shield_outlined, color: _chatGreen),
+                        Icon(
+                          Icons.shield_outlined,
+                          color: _chatGreen,
+                        ),
                         SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -170,26 +225,39 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
               color: _chatGreen,
             ),
           ),
+
           const SizedBox(width: 10),
           const Text('•'),
           const SizedBox(width: 10),
+
           const Text(
             'Inbox',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+            ),
           ),
+
           const Spacer(),
+
           IconButton(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No new notifications')),
+                const SnackBar(
+                  content: Text('No new notifications'),
+                ),
               );
             },
             icon: const Icon(Icons.notifications_none),
           ),
+
           const CircleAvatar(
             radius: 18,
             backgroundColor: Color(0xFFE5E8DB),
-            child: Icon(Icons.person_outline, color: _chatGreen),
+            child: Icon(
+              Icons.person_outline,
+              color: _chatGreen,
+            ),
           ),
         ],
       ),
@@ -200,10 +268,13 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
     return InkWell(
       onTap: () {
         setState(() => chat['unread'] = 0);
+
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ChatConversationScreen(conversation: chat),
+            builder: (_) => ChatConversationScreen(
+              conversation: chat,
+            ),
           ),
         );
       },
@@ -218,8 +289,13 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
         ),
         child: Row(
           children: [
-            _avatar(chat['initials'], online: chat['online']),
+            _avatar(
+              chat['initials'],
+              online: chat['online'],
+            ),
+
             const SizedBox(width: 12),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,7 +307,9 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
                   const SizedBox(height: 3),
+
                   Text(
                     chat['lastMessage'],
                     maxLines: 1,
@@ -241,7 +319,9 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                       color: Colors.black54,
                     ),
                   ),
+
                   const SizedBox(height: 5),
+
                   Text(
                     chat['product'],
                     maxLines: 1,
@@ -255,7 +335,9 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                 ],
               ),
             ),
+
             const SizedBox(width: 8),
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -266,7 +348,9 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                     color: Colors.black45,
                   ),
                 ),
+
                 const SizedBox(height: 9),
+
                 if (chat['unread'] > 0)
                   Container(
                     padding: const EdgeInsets.all(6),
@@ -284,7 +368,10 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
                     ),
                   )
                 else
-                  const Icon(Icons.chevron_right, color: Colors.black38),
+                  const Icon(
+                    Icons.chevron_right,
+                    color: Colors.black38,
+                  ),
               ],
             ),
           ],
@@ -293,6 +380,7 @@ class _InAppChatScreenState extends State<InAppChatScreen> {
     );
   }
 }
+
 
 class ChatConversationScreen extends StatefulWidget {
   final Map<String, dynamic> conversation;
@@ -303,18 +391,26 @@ class ChatConversationScreen extends StatefulWidget {
   });
 
   @override
-  State<ChatConversationScreen> createState() => _ChatConversationScreenState();
+  State<ChatConversationScreen> createState() =>
+      _ChatConversationScreenState();
 }
 
-class _ChatConversationScreenState extends State<ChatConversationScreen> {
-  final TextEditingController messageController = TextEditingController();
+class _ChatConversationScreenState
+    extends State<ChatConversationScreen> {
+  final TextEditingController messageController =
+  TextEditingController();
+
   final ScrollController scrollController = ScrollController();
+
+  // Media sharing service
+  final ChatMediaService _mediaService = ChatMediaService();
 
   late final List<Map<String, dynamic>> messages;
 
   @override
   void initState() {
     super.initState();
+
     messages = [
       {
         'text': 'Hi! I am interested in this item. Is it still available?',
@@ -348,27 +444,274 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
 
   void _sendMessage() {
     final text = messageController.text.trim();
+
     if (text.isEmpty) return;
 
     setState(() {
       messages.add({
+        'type': 'text',
         'text': text,
         'mine': true,
         'time': TimeOfDay.now().format(context),
       });
     });
+
     messageController.clear();
 
+    _scrollToBottom();
+  }
+
+  // --------------------------------------------------
+  // SCROLL TO LATEST MESSAGE
+  // --------------------------------------------------
+
+  void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (scrollController.hasClients) {
         scrollController.animateTo(
           scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
       }
     });
   }
+
+  // --------------------------------------------------
+  // SHOW ATTACHMENT OPTIONS
+  // --------------------------------------------------
+
+  void _showAttachmentOptions() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: _chatBackground,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(22),
+        ),
+      ),
+      builder: (sheetContext) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 30),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              const Text(
+                'Share Media',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _attachmentOption(
+                    icon: Icons.photo_library_outlined,
+                    title: 'Gallery',
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _pickImage(false);
+                    },
+                  ),
+
+                  _attachmentOption(
+                    icon: Icons.camera_alt_outlined,
+                    title: 'Camera',
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _pickImage(true);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // --------------------------------------------------
+  // ATTACHMENT OPTION DESIGN
+  // --------------------------------------------------
+
+  Widget _attachmentOption({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(15),
+      child: SizedBox(
+        width: 110,
+        child: Column(
+          children: [
+            Container(
+              height: 65,
+              width: 65,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE8EEE5),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(
+                icon,
+                color: _chatGreen,
+                size: 28,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // --------------------------------------------------
+  // PICK IMAGE FROM GALLERY OR CAMERA
+  // --------------------------------------------------
+
+  Future<void> _pickImage(bool fromCamera) async {
+    try {
+      final XFile? image = fromCamera
+          ? await _mediaService.takePhoto()
+          : await _mediaService.pickImage();
+
+      if (image == null || !mounted) return;
+
+      _showImagePreview(image);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Unable to select image: $e'),
+        ),
+      );
+    }
+  }
+
+  // --------------------------------------------------
+  // IMAGE PREVIEW BEFORE SENDING
+  // --------------------------------------------------
+
+  void _showImagePreview(XFile image) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Preview Image',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.file(
+                    File(image.path),
+                    height: 280,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          Navigator.pop(dialogContext);
+                        },
+                        child: const Text('Cancel'),
+                      ),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _chatGreen,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () {
+                          Navigator.pop(dialogContext);
+                          _sendImageMessage(image);
+                        },
+                        child: const Text('Send Image'),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // --------------------------------------------------
+  // SEND IMAGE MESSAGE
+  // --------------------------------------------------
+
+  void _sendImageMessage(XFile image) {
+    setState(() {
+      messages.add({
+        'type': 'image',
+        'imagePath': image.path,
+        'text': '',
+        'mine': true,
+        'time': TimeOfDay.now().format(context),
+      });
+    });
+
+    _scrollToBottom();
+  }
+
+  // --------------------------------------------------
+  // CHAT SCREEN UI
+  // --------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -381,13 +724,22 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back, color: _chatGreen),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: _chatGreen,
+          ),
         ),
         titleSpacing: 0,
         title: Row(
           children: [
-            _avatar(chat['initials'], online: chat['online'], radius: 18),
+            _avatar(
+              chat['initials'],
+              online: chat['online'],
+              radius: 18,
+            ),
+
             const SizedBox(width: 10),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -400,6 +752,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
                   Text(
                     chat['online'] ? 'Online' : 'Last seen recently',
                     style: const TextStyle(
@@ -415,13 +768,18 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
         actions: [
           IconButton(
             onPressed: () => _showChatInfo(context, chat),
-            icon: const Icon(Icons.more_vert, color: _chatGreen),
+            icon: const Icon(
+              Icons.more_vert,
+              color: _chatGreen,
+            ),
           ),
         ],
       ),
+
       body: Column(
         children: [
           _productPreview(chat),
+
           Container(
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: const Text(
@@ -434,19 +792,27 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
               ),
             ),
           ),
+
           Expanded(
             child: ListView.builder(
               controller: scrollController,
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               itemCount: messages.length,
-              itemBuilder: (context, index) => _messageBubble(messages[index]),
+              itemBuilder: (context, index) {
+                return _messageBubble(messages[index]);
+              },
             ),
           ),
+
           _messageInput(),
         ],
       ),
     );
   }
+
+  // --------------------------------------------------
+  // PRODUCT PREVIEW
+  // --------------------------------------------------
 
   Widget _productPreview(Map<String, dynamic> chat) {
     return Container(
@@ -466,9 +832,14 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
               color: const Color(0xFFE9E8DE),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.checkroom_outlined, color: _chatGreen),
+            child: const Icon(
+              Icons.checkroom_outlined,
+              color: _chatGreen,
+            ),
           ),
+
           const SizedBox(width: 11),
+
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -482,7 +853,9 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
                     letterSpacing: .6,
                   ),
                 ),
+
                 const SizedBox(height: 3),
+
                 Text(
                   chat['product'],
                   maxLines: 1,
@@ -492,7 +865,9 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+
                 const SizedBox(height: 2),
+
                 Text(
                   chat['price'],
                   style: const TextStyle(
@@ -504,23 +879,35 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
               ],
             ),
           ),
-          const Icon(Icons.arrow_forward_ios, size: 13, color: Colors.black38),
+
+          const Icon(
+            Icons.arrow_forward_ios,
+            size: 13,
+            color: Colors.black38,
+          ),
         ],
       ),
     );
   }
 
+  // --------------------------------------------------
+  // MESSAGE BUBBLE (TEXT + IMAGE)
+  // --------------------------------------------------
+
   Widget _messageBubble(Map<String, dynamic> message) {
     final bool mine = message['mine'] == true;
+    final bool isImage = message['type'] == 'image';
 
     return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: mine
+          ? Alignment.centerRight
+          : Alignment.centerLeft,
       child: Container(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.of(context).size.width * .76,
         ),
         margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.fromLTRB(13, 10, 13, 7),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: mine ? _chatGreen : Colors.white,
           borderRadius: BorderRadius.only(
@@ -531,23 +918,56 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
           ),
           border: mine ? null : Border.all(color: _chatBorder),
         ),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              message['text'],
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.35,
-                color: mine ? Colors.white : Colors.black87,
+            if (isImage)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(11),
+                child: Image.file(
+                  File(message['imagePath']),
+                  width: 220,
+                  height: 200,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 220,
+                      height: 200,
+                      color: Colors.black12,
+                      alignment: Alignment.center,
+                      child: const Icon(
+                        Icons.broken_image_outlined,
+                        size: 35,
+                        color: Colors.black45,
+                      ),
+                    );
+                  },
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(5, 3, 5, 0),
+                child: Text(
+                  message['text'] ?? '',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.35,
+                    color: mine ? Colors.white : Colors.black87,
+                  ),
+                ),
               ),
-            ),
+
             const SizedBox(height: 5),
-            Text(
-              message['time'],
-              style: TextStyle(
-                fontSize: 9,
-                color: mine ? Colors.white70 : Colors.black38,
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                message['time'],
+                style: TextStyle(
+                  fontSize: 9,
+                  color: mine ? Colors.white70 : Colors.black38,
+                ),
               ),
             ),
           ],
@@ -555,6 +975,10 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
       ),
     );
   }
+
+  // --------------------------------------------------
+  // MESSAGE INPUT
+  // --------------------------------------------------
 
   Widget _messageInput() {
     return Container(
@@ -566,20 +990,22 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
       ),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: _chatBorder)),
+        border: Border(
+          top: BorderSide(color: _chatBorder),
+        ),
       ),
+
       child: Row(
         children: [
+          // Attachment button
           IconButton(
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Attachments will be available in a future version.'),
-                ),
-              );
-            },
-            icon: const Icon(Icons.add_circle_outline, color: _chatGreen),
+            onPressed: _showAttachmentOptions,
+            icon: const Icon(
+              Icons.add_circle_outline,
+              color: _chatGreen,
+            ),
           ),
+
           Expanded(
             child: TextField(
               controller: messageController,
@@ -603,13 +1029,19 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
               onSubmitted: (_) => _sendMessage(),
             ),
           ),
+
           const SizedBox(width: 8),
+
           CircleAvatar(
             radius: 22,
             backgroundColor: _chatGreen,
             child: IconButton(
               onPressed: _sendMessage,
-              icon: const Icon(Icons.send_rounded, color: Colors.white, size: 18),
+              icon: const Icon(
+                Icons.send_rounded,
+                color: Colors.white,
+                size: 18,
+              ),
             ),
           ),
         ],
@@ -617,31 +1049,63 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
     );
   }
 
-  void _showChatInfo(BuildContext context, Map<String, dynamic> chat) {
+  // --------------------------------------------------
+  // CHAT INFORMATION
+  // --------------------------------------------------
+
+  void _showChatInfo(
+      BuildContext context,
+      Map<String, dynamic> chat,
+      ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: _chatBackground,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(22),
+        ),
       ),
       builder: (_) => Padding(
         padding: const EdgeInsets.fromLTRB(22, 24, 22, 30),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _avatar(chat['initials'], online: chat['online'], radius: 30),
+            _avatar(
+              chat['initials'],
+              online: chat['online'],
+              radius: 30,
+            ),
+
             const SizedBox(height: 12),
+
             Text(
               chat['name'],
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
+
             const SizedBox(height: 4),
-            Text(chat['username'], style: const TextStyle(color: Colors.black54)),
+
+            Text(
+              chat['username'],
+              style: const TextStyle(
+                color: Colors.black54,
+              ),
+            ),
+
             const SizedBox(height: 18),
+
             const ListTile(
-              leading: Icon(Icons.shield_outlined, color: _chatGreen),
+              leading: Icon(
+                Icons.shield_outlined,
+                color: _chatGreen,
+              ),
               title: Text('Keep transactions on Feri'),
-              subtitle: Text('Never share your password or verification codes.'),
+              subtitle: Text(
+                'Never share your password or verification codes.',
+              ),
             ),
           ],
         ),
@@ -650,7 +1114,15 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
   }
 }
 
-Widget _avatar(String initials, {required bool online, double radius = 25}) {
+// --------------------------------------------------
+// REUSABLE AVATAR
+// --------------------------------------------------
+
+Widget _avatar(
+    String initials, {
+      required bool online,
+      double radius = 25,
+    }) {
   return Stack(
     children: [
       CircleAvatar(
@@ -665,6 +1137,7 @@ Widget _avatar(String initials, {required bool online, double radius = 25}) {
           ),
         ),
       ),
+
       if (online)
         Positioned(
           right: 0,
@@ -675,7 +1148,10 @@ Widget _avatar(String initials, {required bool online, double radius = 25}) {
             decoration: BoxDecoration(
               color: const Color(0xFF39A66B),
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
+              border: Border.all(
+                color: Colors.white,
+                width: 2,
+              ),
             ),
           ),
         ),
