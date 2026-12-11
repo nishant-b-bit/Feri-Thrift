@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Earnings/earnings_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Order/seller_orders_screen.dart';
+import 'package:feri_thrift/view/Dashboard/seller/Order/shipping_details_screen.dart';
 
 // --------------------------------------------------
 // MODEL
@@ -164,6 +167,31 @@ class _SellerEscrowScreenState extends State<SellerEscrowScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_balance_wallet_outlined,
+                color: AppColors.primary),
+            tooltip: 'View Earnings & Bank',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const EarningsScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.local_shipping_outlined,
+                color: AppColors.primary),
+            tooltip: 'All Seller Orders',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const SellerOrdersScreen()),
+              );
+            },
+          ),
+        ],
         iconTheme: const IconThemeData(
           color: AppColors.primary,
         ),
@@ -174,41 +202,57 @@ class _SellerEscrowScreenState extends State<SellerEscrowScreen> {
             // HEADER SUMMARY
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Total Escrow Balance',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const EarningsScreen()),
+                  );
+                },
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Total Escrow Balance',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                            ),
+                          ),
+                          Icon(Icons.arrow_forward_ios,
+                              size: 14, color: Colors.white70),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'NPR ${escrowBalance.toStringAsFixed(0)}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
+                      const SizedBox(height: 8),
+                      Text(
+                        'NPR ${escrowBalance.toStringAsFixed(0)}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Your payments are securely held until buyers confirm receipt.',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Your payments are securely held until buyers confirm receipt. Tap to view payout wallet.',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -262,22 +306,22 @@ class _SellerEscrowScreenState extends State<SellerEscrowScreen> {
             Expanded(
               child: _filteredOrders.isEmpty
                   ? const Center(
-                child: Text(
-                  'No orders found.',
-                  style: TextStyle(
-                    color: AppColors.muted,
-                    fontSize: 15,
-                  ),
-                ),
-              )
+                      child: Text(
+                        'No orders found.',
+                        style: TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 15,
+                        ),
+                      ),
+                    )
                   : ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: _filteredOrders.length,
-                itemBuilder: (context, index) {
-                  final order = _filteredOrders[index];
-                  return _buildOrderCard(order);
-                },
-              ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: _filteredOrders.length,
+                      itemBuilder: (context, index) {
+                        final order = _filteredOrders[index];
+                        return _buildOrderCard(order);
+                      },
+                    ),
             ),
           ],
         ),
@@ -292,197 +336,232 @@ class _SellerEscrowScreenState extends State<SellerEscrowScreen> {
   Widget _buildOrderCard(SellerEscrowOrder order) {
     final statusColor = _statusColor(order.status);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ShippingDetailsScreen(
+              orderId: order.orderId,
+              buyerName: order.buyerName,
+              buyerCity: 'Kathmandu',
+              itemName: order.itemName,
+              amount: order.amount,
+              imagePath: order.imagePath,
+            ),
           ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // IMAGE AND ITEM DETAILS
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  order.imagePath,
-                  width: 85,
-                  height: 95,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 85,
-                      height: 95,
-                      color: AppColors.field,
-                      child: const Icon(
-                        Icons.checkroom_rounded,
-                        color: AppColors.primary,
-                        size: 35,
-                      ),
-                    );
-                  },
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            // IMAGE AND ITEM DETAILS
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    order.imagePath,
+                    width: 85,
+                    height: 95,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        width: 85,
+                        height: 95,
+                        color: AppColors.field,
+                        child: const Icon(
+                          Icons.checkroom_rounded,
+                          color: AppColors.primary,
+                          size: 35,
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        order.itemName,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Order ID: ${order.orderId}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        'Buyer: ${order.buyerName}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        order.date,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 15),
+
+            Divider(
+              color: AppColors.muted.withValues(alpha: 0.2),
+            ),
+
+            const SizedBox(height: 10),
+
+            // AMOUNT AND STATUS
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const Text(
+                      'Order Amount',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
                     Text(
-                      order.itemName,
+                      'NPR ${order.amount.toStringAsFixed(0)}',
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Order ID: ${order.orderId}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      'Buyer: ${order.buyerName}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      order.date,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: AppColors.muted,
-                      ),
-                    ),
                   ],
                 ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 15),
-
-          Divider(
-            color: AppColors.muted.withValues(alpha: 0.2),
-          ),
-
-          const SizedBox(height: 10),
-
-          // AMOUNT AND STATUS
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Order Amount',
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: statusColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    _statusText(order.status),
                     style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.muted,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    'NPR ${order.amount.toStringAsFixed(0)}',
-                    style: const TextStyle(
-                      fontSize: 17,
+                      color: statusColor,
+                      fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
                     ),
                   ),
-                ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
                 ),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  _statusText(order.status),
-                  style: TextStyle(
-                    color: statusColor,
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 14),
-
-          // ACTION BUTTON
-          if (order.status == EscrowStatus.held)
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    order.status = EscrowStatus.shipped;
-                  });
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Order marked as shipped!'),
-                    ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Text(
-                  'Mark as Shipped',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            )
-          else
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: null,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: Text(
-                  order.status == EscrowStatus.shipped
-                      ? 'Waiting for Buyer Confirmation'
-                      : 'Transaction Completed',
-                  style: const TextStyle(fontSize: 12),
-                ),
-              ),
+              ],
             ),
-        ],
+
+            const SizedBox(height: 14),
+
+            // ACTION BUTTON
+            if (order.status == EscrowStatus.held)
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ShippingDetailsScreen(
+                          orderId: order.orderId,
+                          buyerName: order.buyerName,
+                          buyerCity: 'Kathmandu',
+                          itemName: order.itemName,
+                          amount: order.amount,
+                          imagePath: order.imagePath,
+                        ),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Ship Order & Enter Tracking',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              )
+            else
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ShippingDetailsScreen(
+                          orderId: order.orderId,
+                          buyerName: order.buyerName,
+                          buyerCity: 'Kathmandu',
+                          itemName: order.itemName,
+                          amount: order.amount,
+                          imagePath: order.imagePath,
+                        ),
+                      ),
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    side: const BorderSide(color: AppColors.primary),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    order.status == EscrowStatus.shipped
+                        ? 'View Tracking Details'
+                        : 'View Completed Order Receipt',
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
