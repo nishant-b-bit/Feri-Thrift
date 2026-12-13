@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home:CheckoutPage (),
+      home:SearchPage (),
     );
   }
 }
@@ -49,3 +49,5 @@ class MyApp extends StatelessWidget {
 //     );
 //   }
 // }
+
+
