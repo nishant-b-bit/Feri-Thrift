@@ -38,4 +38,8 @@ class CartViewModel extends ChangeNotifier {
   void removeItem(String id) {
     CartRepository.instance.removeItem(id);
   }
+
+  void clearCart() {
+    CartRepository.instance.clearCart();
+  }
 }

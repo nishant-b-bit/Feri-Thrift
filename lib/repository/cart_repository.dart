@@ -75,6 +75,12 @@ class CartRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearCart() {
+    _items.clear();
+    clearDiscount();
+    notifyListeners();
+  }
+
   PriceBreakdown get breakdown {
     if (_items.isEmpty) {
       return const PriceBreakdown(
