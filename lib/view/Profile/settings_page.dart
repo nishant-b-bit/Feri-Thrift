@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'widgets/logout_confirm_dialog.dart';
+
+import '../../constants/colors.dart';
 import 'address_book_page.dart';
-import 'notification_settings_page.dart'; // <-- ADDED THIS IMPORT
+import 'notification_settings_page.dart';
+import '../../widgets/logout_confirm_dialog.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -12,8 +14,6 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   bool _isLoggingOut = false;
-  final Color green = const Color(0xFF15583F);
-  final Color background = const Color(0xFFFAFAF3);
 
   Future<void> _handleLogout() async {
     final confirmed = await showLogoutConfirmDialog(context);
@@ -33,9 +33,9 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: background,
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
@@ -52,15 +52,15 @@ class _SettingsPageState extends State<SettingsPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-              child: Row(
+              child: const Row(
                 children: [
                   CircleAvatar(
                     radius: 30,
-                    backgroundColor: const Color(0xFFE7EADD),
-                    child: Icon(Icons.person, size: 30, color: green),
+                    backgroundColor: AppColors.logoBg,
+                    child: Icon(Icons.person, size: 30, color: AppColors.primaryGreen),
                   ),
-                  const SizedBox(width: 16),
-                  const Column(
+                  SizedBox(width: 16),
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('Pemba Sherpa', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
@@ -78,7 +78,6 @@ class _SettingsPageState extends State<SettingsPage> {
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
               child: Column(
                 children: [
-                  // UPDATED NOTIFICATIONS TILE
                   _buildTile(
                     Icons.notifications_none,
                     'Notifications',
@@ -90,7 +89,6 @@ class _SettingsPageState extends State<SettingsPage> {
                     },
                   ),
                   _buildDivider(),
-                  // UPDATED ADDRESSES TILE
                   _buildTile(
                     Icons.location_on_outlined,
                     'Addresses',

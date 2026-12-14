@@ -118,7 +118,7 @@ class NotificationService with WidgetsBindingObserver {
       priority: Priority.high,
     );
 
-    // CORRECT SYNTAX FOR V19.0.0+
+
     await _localNotifications.show(
       id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
       title: title,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../constants/colors.dart';
 
 class AdminUserDetailsScreen extends StatefulWidget {
   final Map<String, String> user;
@@ -18,12 +19,7 @@ class AdminUserDetailsScreen extends StatefulWidget {
 class _AdminUserDetailsScreenState
     extends State<AdminUserDetailsScreen> {
 
-  final Color primary = const Color(0xFF073D2E);
-  final Color background = const Color(0xFFFAFAF3);
-  final Color cardColor = const Color(0xFFF2F3EA);
-
-  bool get isBanned =>
-      widget.user["status"] == "Banned";
+  bool get isBanned => widget.user["status"] == "Banned";
 
   Widget detailRow(String title, String value) {
     return Padding(
@@ -61,7 +57,7 @@ class _AdminUserDetailsScreenState
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: background,
+          backgroundColor: AppColors.background,
           title: Text(
             isBanned ? "Unban User" : "Ban User",
           ),
@@ -73,9 +69,7 @@ class _AdminUserDetailsScreenState
                     ? "Do you want to restore this user's account?"
                     : "Are you sure you want to ban this user?",
               ),
-
               const SizedBox(height: 15),
-
               if (!isBanned)
                 TextField(
                   controller: reasonController,
@@ -83,7 +77,7 @@ class _AdminUserDetailsScreenState
                   decoration: InputDecoration(
                     hintText: "Enter ban reason",
                     filled: true,
-                    fillColor: cardColor,
+                    fillColor: AppColors.adminCard,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -98,11 +92,10 @@ class _AdminUserDetailsScreenState
               },
               child: const Text("Cancel"),
             ),
-
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor:
-                isBanned ? primary : Colors.red,
+                    isBanned ? AppColors.adminPrimary : Colors.red,
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
@@ -146,43 +139,37 @@ class _AdminUserDetailsScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
-
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: background,
-        foregroundColor: primary,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.adminPrimary,
         title: const Text("User Details"),
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // USER PROFILE
-
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: cardColor,
+                color: AppColors.adminCard,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 children: [
-                  CircleAvatar(
+                  const CircleAvatar(
                     radius: 40,
-                    backgroundColor: const Color(0xFFE5E8DE),
+                    backgroundColor: AppColors.softGreyGreen,
                     child: Icon(
                       Icons.person,
                       size: 45,
-                      color: primary,
+                      color: AppColors.adminPrimary,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   Text(
                     widget.user["name"] ?? "Unknown User",
                     style: const TextStyle(
@@ -190,18 +177,14 @@ class _AdminUserDetailsScreenState
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 5),
-
                   Text(
                     widget.user["username"] ?? "",
                     style: const TextStyle(
                       color: Colors.grey,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 15,
@@ -218,7 +201,7 @@ class _AdminUserDetailsScreenState
                       style: TextStyle(
                         color: isBanned
                             ? Colors.red
-                            : primary,
+                            : AppColors.adminPrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -242,7 +225,7 @@ class _AdminUserDetailsScreenState
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: cardColor,
+                color: AppColors.adminCard,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -251,23 +234,17 @@ class _AdminUserDetailsScreenState
                     "Full Name",
                     widget.user["name"] ?? "-",
                   ),
-
                   const Divider(),
-
                   detailRow(
                     "Username",
                     widget.user["username"] ?? "-",
                   ),
-
                   const Divider(),
-
                   detailRow(
                     "Account Role",
                     widget.user["role"] ?? "-",
                   ),
-
                   const Divider(),
-
                   detailRow(
                     "Account Status",
                     widget.user["status"] ?? "-",
@@ -292,7 +269,7 @@ class _AdminUserDetailsScreenState
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: cardColor,
+                color: AppColors.adminCard,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -303,9 +280,7 @@ class _AdminUserDetailsScreenState
                     color: Colors.orange,
                     size: 30,
                   ),
-
                   const SizedBox(height: 8),
-
                   const Text(
                     "Reported User",
                     style: TextStyle(
@@ -313,20 +288,16 @@ class _AdminUserDetailsScreenState
                       fontSize: 16,
                     ),
                   ),
-
                   const SizedBox(height: 5),
-
                   const Text(
                     "Review reported behavior before taking "
-                        "any moderation action.",
+                    "any moderation action.",
                     style: TextStyle(
                       color: Colors.grey,
                       fontSize: 13,
                     ),
                   ),
-
                   const SizedBox(height: 15),
-
                   if (widget.user["banReason"] != null &&
                       widget.user["banReason"]!.isNotEmpty)
                     Text(
@@ -347,16 +318,14 @@ class _AdminUserDetailsScreenState
               child: ElevatedButton.icon(
                 onPressed: showBanDialog,
                 icon: Icon(
-                  isBanned
-                      ? Icons.lock_open
-                      : Icons.block,
+                  isBanned ? Icons.lock_open : Icons.block,
                 ),
                 label: Text(
                   isBanned ? "Unban User" : "Ban User",
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
-                  isBanned ? primary : Colors.red,
+                      isBanned ? AppColors.adminPrimary : Colors.red,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),

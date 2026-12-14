@@ -1,15 +1,9 @@
-/// Pure Dart singleton service for keyword search over the Feri Thrift catalogue.
-///
-/// Works against the product data shape used by the home feed / search page
-/// (`List<Map<String, dynamic>>` with at least 'name' and 'brand' keys).
-/// No Flutter imports, no external packages.
+
 class ProductSearchService {
   ProductSearchService._();
   static final ProductSearchService instance = ProductSearchService._();
 
-  /// The existing demo / home-feed catalogue.
-  /// NOTE: the search page ALSO holds its own copy today; the page will
-  /// reference this list so keyword search and the grid stay on one source.
+
   final List<Map<String, dynamic>> allProducts = [
     {'brand': 'Carhartt', 'name': '90s Detroit Canvas', 'price': 3850.0, 'old': '6,500', 'tag': 'Like New', 'loc': 'KTM', 'img': 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400', 'color': 0xFFE8DECC, 'size': 'L', 'category': 'Outerwear'},
     {'brand': 'Nike', 'name': 'Acid Wash Nirvana', 'price': 1200.0, 'old': '2,100', 'tag': 'Good Cond.', 'loc': 'Lalitpur', 'img': 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400', 'color': 0xFFDCDCDC, 'size': 'M', 'category': 'Tops & Knits'},
@@ -19,11 +13,7 @@ class ProductSearchService {
     {'brand': 'Carhartt', 'name': 'Olive Utility...', 'price': 1850.0, 'old': '3,200', 'tag': 'Like New', 'loc': 'Lalitpur', 'img': 'https://images.unsplash.com/photo-1596755094514-f87e32f85e2c?w=400', 'color': 0xFF595E4C, 'size': 'L', 'category': 'Outerwear'},
   ];
 
-  /// Filters `source` by keyword.
-  /// - Trims the query; if empty returns `source` unchanged.
-  /// - Lowercases and splits the query into words.
-  /// - A product matches only if EVERY word appears in its
-  ///   name, brand, or description (case-insensitive).
+
   List<Map<String, dynamic>> searchByKeyword(
       List<Map<String, dynamic>> source,
       String query,
@@ -49,9 +39,7 @@ class ProductSearchService {
     }).toList();
   }
 
-  /// Distinct titles and brands containing the query.
-  /// Returns [] when the trimmed query has fewer than 2 characters.
-  /// Items that START with the query come first, then the rest, capped at [max].
+
   List<String> suggestions(String query, {int max = 6}) {
     final trimmed = query.trim().toLowerCase();
     if (trimmed.length < 2) return const [];

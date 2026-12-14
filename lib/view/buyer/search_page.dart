@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../constants/colors.dart';
 import '../../services/product_search_service.dart';
+import '../../widgets/custom_button.dart';
 import 'saved_searches_page.dart';
 
 class SearchPage extends StatefulWidget {
@@ -12,75 +15,39 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  final Color green = const Color(0xFF15583F);
-  final Color background = const Color(0xFFFAFAF3);
-  final Color textDark = const Color(0xFF171717);
-  final Color grey = const Color(0xFF60717A);
-
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
 
-  // Keyword search state
   String _submittedQuery = '';
   List<String> _suggestions = const [];
   Timer? _debounce;
   bool _showSuggestions = false;
 
-  // Applied Filters
+
   List<String> appliedFilters = [];
 
-  // Filter States (UNCHANGED — owned here as before)
+
   Set<String> activeSizes = {};
   Set<String> activeBrands = {};
   double? activeMinPrice;
   double? activeMaxPrice;
 
-  // Category State
+
   String selectedCategory = 'All';
 
-  // RECENT SEARCHES (Starts empty)
+
   List<String> recentSearches = [];
 
-  // SAVED SEARCHES (UI prototype data)
+
   final List<Map<String, dynamic>> savedSearches = [];
 
-  // Product Data — delegates to the shared service catalogue so keyword
-  // search and the grid operate on exactly the same list.
   List<Map<String, dynamic>> get products =>
       ProductSearchService.instance.allProducts;
 
-  // --- FILTER LOGIC (UNCHANGED, reused as the single filter function) ---
-  // Returns ALL products with the current filters applied (no keyword).
-  List<Map<String, dynamic>> get filteredProducts {
-    return products.where((product) {
-      final matchesCategory =
-          selectedCategory == 'All' || product['category'] == selectedCategory;
-      final matchesSize =
-          activeSizes.isEmpty || activeSizes.contains(product['size']);
-      final matchesBrand =
-          activeBrands.isEmpty || activeBrands.contains(product['brand']);
-
-      final price = product['price'] as double;
-      final matchesMin = activeMinPrice == null || price >= activeMinPrice!;
-      final matchesMax = activeMaxPrice == null || price <= activeMaxPrice!;
-
-      return matchesCategory &&
-          matchesSize &&
-          matchesBrand &&
-          matchesMin &&
-          matchesMax;
-    }).toList();
-  }
-
-  // SINGLE source of truth for the visible grid.
-  // 1) Keyword narrows first.  2) Existing filter function narrows further.
   List<Map<String, dynamic>> get _visibleProducts {
     final keywordFiltered = ProductSearchService.instance
         .searchByKeyword(products, _submittedQuery);
-    // Reuse the EXACT existing filter predicate by swapping the products
-    // source. Because filteredProducts reads `products`, we replicate its
-    // body here against the keyword-filtered list so keyword + filters
-    // apply together without rewriting the filter rules.
+
     return keywordFiltered.where((product) {
       final matchesCategory =
           selectedCategory == 'All' || product['category'] == selectedCategory;
@@ -103,17 +70,16 @@ class _SearchPageState extends State<SearchPage> {
 
   bool get _hasActiveFilters =>
       selectedCategory != 'All' ||
-          activeSizes.isNotEmpty ||
-          activeBrands.isNotEmpty ||
-          activeMinPrice != null ||
-          activeMaxPrice != null;
+      activeSizes.isNotEmpty ||
+      activeBrands.isNotEmpty ||
+      activeMinPrice != null ||
+      activeMaxPrice != null;
 
-  // Function to save search to history
   void _saveSearch(String query) {
     if (query.trim().isEmpty) return;
     setState(() {
-      recentSearches
-          .removeWhere((item) => item.toLowerCase() == query.trim().toLowerCase());
+      recentSearches.removeWhere(
+          (item) => item.toLowerCase() == query.trim().toLowerCase());
       recentSearches.insert(0, query.trim());
       if (recentSearches.length > 6) {
         recentSearches.removeLast();
@@ -121,7 +87,6 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  // Save the current keyword, category and filters.
   void _saveCurrentSearch() {
     final hasSearch = _submittedQuery.trim().isNotEmpty ||
         selectedCategory != 'All' ||
@@ -150,8 +115,8 @@ class _SearchPageState extends State<SearchPage> {
     final title = _submittedQuery.trim().isNotEmpty
         ? _submittedQuery.trim()
         : selectedCategory == 'All'
-        ? 'Filtered Products'
-        : selectedCategory;
+            ? 'Filtered Products'
+            : selectedCategory;
 
     final filterParts = <String>[];
     if (selectedCategory != 'All') {
@@ -160,10 +125,10 @@ class _SearchPageState extends State<SearchPage> {
     filterParts.addAll(appliedFilters);
 
     final filterText =
-    filterParts.isEmpty ? 'No additional filters' : filterParts.join(' • ');
+        filterParts.isEmpty ? 'No additional filters' : filterParts.join(' • ');
 
-    final alreadySaved = savedSearches.any((item) =>
-    item['title'] == title && item['filters'] == filterText);
+    final alreadySaved = savedSearches.any(
+        (item) => item['title'] == title && item['filters'] == filterText);
 
     if (alreadySaved) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -209,13 +174,8 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
-  // --- Keyword search handlers ---
-
   void _onQueryChanged(String value) {
-    setState(() {
-      // Clear icon visibility driven by controller.text via the TextField
-      // itself; we still need to refresh so it reflects immediately.
-    });
+    setState(() {});
 
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 250), () {
@@ -298,33 +258,33 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final visible = _visibleProducts;
     final hasKeyword = _submittedQuery.isNotEmpty;
-    final filterCount = appliedFilters.length +
-        (selectedCategory != 'All' ? 1 : 0);
+    final filterCount =
+        appliedFilters.length + (selectedCategory != 'All' ? 1 : 0);
 
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: background,
+        backgroundColor: AppColors.background,
         elevation: 0,
         toolbarHeight: 70,
         leadingWidth: 70,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16.0),
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 16.0),
           child: CircleAvatar(
               backgroundColor: Colors.white,
-              child: Icon(Icons.eco, color: green)),
+              child: Icon(Icons.eco, color: AppColors.primaryGreen)),
         ),
-        title: Column(
+        title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Feri Thrift',
                 style: TextStyle(
-                    color: green,
+                    color: AppColors.primaryGreen,
                     fontSize: 18,
                     fontWeight: FontWeight.bold)),
             Text('KATHMANDU •\nCONSCIOUS',
                 style: TextStyle(
-                    color: grey,
+                    color: AppColors.grey,
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5)),
@@ -338,8 +298,8 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.only(right: 16.0),
             child: CircleAvatar(
                 radius: 16,
-                backgroundColor: green.withOpacity(0.1),
-                child: Icon(Icons.person, color: green, size: 20)),
+                backgroundColor: AppColors.primaryGreen.withOpacity(0.1),
+                child: const Icon(Icons.person, color: AppColors.primaryGreen, size: 20)),
           ),
         ],
       ),
@@ -394,32 +354,31 @@ class _SearchPageState extends State<SearchPage> {
                           },
                           decoration: InputDecoration(
                             hintText: 'Search jackets, brands, styles',
-                            hintStyle: TextStyle(color: grey, fontSize: 14),
+                            hintStyle: const TextStyle(color: AppColors.grey, fontSize: 14),
                             prefixIcon:
-                            const Icon(Icons.search, color: Colors.black),
+                                const Icon(Icons.search, color: Colors.black),
                             suffixIcon: _searchController.text.isEmpty
                                 ? null
                                 : IconButton(
-                              icon: const Icon(Icons.close,
-                                  color: Colors.grey, size: 18),
-                              onPressed: _clearKeyword,
-                            ),
+                                    icon: const Icon(Icons.close,
+                                        color: Colors.grey, size: 18),
+                                    onPressed: _clearKeyword,
+                                  ),
                             border: InputBorder.none,
                             contentPadding:
-                            const EdgeInsets.symmetric(vertical: 13),
+                                const EdgeInsets.symmetric(vertical: 13),
                           ),
                         ),
                       ),
                     ),
                     const SizedBox(width: 10),
-                    // EXISTING FILTER BUTTON — unchanged position & style.
                     GestureDetector(
                       onTap: _showFilterBottomSheet,
                       child: Container(
                         height: 45,
                         width: 45,
-                        decoration: BoxDecoration(
-                            color: green, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                            color: AppColors.primaryGreen, shape: BoxShape.circle),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -434,8 +393,8 @@ class _SearchPageState extends State<SearchPage> {
                                   backgroundColor: Colors.white,
                                   child: Text(
                                       appliedFilters.length.toString(),
-                                      style: TextStyle(
-                                          color: green,
+                                      style: const TextStyle(
+                                          color: AppColors.primaryGreen,
                                           fontSize: 8,
                                           fontWeight: FontWeight.bold)),
                                 ),
@@ -449,7 +408,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
 
-            // SUGGESTIONS
+
             if (_showSuggestions && _searchController.text.trim().length >= 2)
               SliverToBoxAdapter(
                 child: Padding(
@@ -465,38 +424,38 @@ class _SearchPageState extends State<SearchPage> {
                       ],
                     ),
                     child: _suggestions.isEmpty
-                        ? Padding(
-                      padding: const EdgeInsets.all(14.0),
-                      child: Text('No suggestions',
-                          style: TextStyle(color: grey, fontSize: 13)),
-                    )
+                        ? const Padding(
+                            padding: EdgeInsets.all(14.0),
+                            child: Text('No suggestions',
+                                style: TextStyle(color: AppColors.grey, fontSize: 13)),
+                          )
                         : Column(
-                      children: _suggestions
-                          .map((s) => InkWell(
-                        onTap: () => _applySuggestion(s),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 12),
-                          child: Row(
-                            children: [
-                              Icon(Icons.search,
-                                  size: 16, color: grey),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: _highlightMatch(
-                                    s, _searchController.text.trim()),
-                              ),
-                            ],
+                            children: _suggestions
+                                .map((s) => InkWell(
+                                      onTap: () => _applySuggestion(s),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 14, vertical: 12),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.search,
+                                                size: 16, color: AppColors.grey),
+                                            const SizedBox(width: 10),
+                                            Expanded(
+                                              child: _highlightMatch(
+                                                  s, _searchController.text.trim()),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ))
+                                .toList(),
                           ),
-                        ),
-                      ))
-                          .toList(),
-                    ),
                   ),
                 ),
               ),
 
-            // APPLIED FILTERS ROW
+
             if (appliedFilters.isNotEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -506,25 +465,23 @@ class _SearchPageState extends State<SearchPage> {
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
-                        Center(
+                        const Center(
                             child: Text('APPLIED:  ',
                                 style: TextStyle(
-                                    color: grey,
+                                    color: AppColors.grey,
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold))),
-                        ...appliedFilters
-                            .map((filter) => Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: _appliedChip(filter),
-                        ))
-                            .toList(),
+                        ...appliedFilters.map((filter) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: _appliedChip(filter),
+                            )),
                       ],
                     ),
                   ),
                 ),
               ),
 
-            // SAVE SEARCH + SAVED SEARCHES SHORTCUT
+
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -536,9 +493,9 @@ class _SearchPageState extends State<SearchPage> {
                         icon: const Icon(Icons.bookmark_add_outlined, size: 19),
                         label: const Text('Save This Search'),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: green,
+                          foregroundColor: AppColors.primaryGreen,
                           backgroundColor: Colors.white,
-                          side: BorderSide(color: green.withOpacity(0.35)),
+                          side: BorderSide(color: AppColors.primaryGreen.withOpacity(0.35)),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -563,7 +520,7 @@ class _SearchPageState extends State<SearchPage> {
                           isLabelVisible: savedSearches.isNotEmpty,
                           label: Text('${savedSearches.length}'),
                           child:
-                          Icon(Icons.bookmarks_outlined, color: green),
+                              const Icon(Icons.bookmarks_outlined, color: AppColors.primaryGreen),
                         ),
                       ),
                     ),
@@ -572,7 +529,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
 
-            // CATEGORY CHIPS
+
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
@@ -590,7 +547,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
 
-            // RECENT SEARCHES
+
             if (recentSearches.isNotEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -606,11 +563,11 @@ class _SearchPageState extends State<SearchPage> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
+                            const Row(
                               children: [
-                                const Icon(Icons.history, size: 16),
-                                const SizedBox(width: 8),
-                                const Text('Recent Searches',
+                                Icon(Icons.history, size: 16),
+                                SizedBox(width: 8),
+                                Text('Recent Searches',
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14)),
@@ -619,8 +576,8 @@ class _SearchPageState extends State<SearchPage> {
                             GestureDetector(
                               onTap: () =>
                                   setState(() => recentSearches.clear()),
-                              child: Text('Clear All',
-                                  style: TextStyle(color: grey, fontSize: 11)),
+                              child: const Text('Clear All',
+                                  style: TextStyle(color: AppColors.grey, fontSize: 11)),
                             ),
                           ],
                         ),
@@ -638,14 +595,14 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
 
-            // TRENDING SECTION
+
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
                     const Icon(Icons.trending_up,
-                        color: Color(0xFFC7A968), size: 18),
+                        color: AppColors.accentGold, size: 18),
                     const SizedBox(width: 5),
                     const Text('Trending:',
                         style: TextStyle(
@@ -659,7 +616,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
 
-            // RESULT HEADER
+
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -672,17 +629,17 @@ class _SearchPageState extends State<SearchPage> {
                         children: [
                           Text(
                             hasKeyword
-                                ? '${visible.length} results for "${_submittedQuery}"'
+                                ? '${visible.length} results for "$_submittedQuery"'
                                 : '${visible.length} Pieces Found',
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 16),
                           ),
                           if (hasKeyword && filterCount > 0)
                             Text('· $filterCount filters applied',
-                                style: TextStyle(color: grey, fontSize: 11)),
+                                style: const TextStyle(color: AppColors.grey, fontSize: 11)),
                           if (!hasKeyword)
-                            Text('Kathmandu, Lalitpur & Pokhara',
-                                style: TextStyle(color: grey, fontSize: 11)),
+                            const Text('Kathmandu, Lalitpur & Pokhara',
+                                style: TextStyle(color: AppColors.grey, fontSize: 11)),
                         ],
                       ),
                     ),
@@ -692,15 +649,15 @@ class _SearchPageState extends State<SearchPage> {
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20)),
-                      child: Row(
+                      child: const Row(
                         children: [
-                          const Icon(Icons.swap_vert, size: 14),
-                          const SizedBox(width: 4),
+                          Icon(Icons.swap_vert, size: 14),
+                          SizedBox(width: 4),
                           Text('Newest First',
                               style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: textDark)),
+                                  color: AppColors.textDark)),
                         ],
                       ),
                     ),
@@ -709,30 +666,30 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
 
-            // PRODUCT GRID or EMPTY STATE
+
             SliverPadding(
               padding: const EdgeInsets.all(16.0),
               sliver: visible.isEmpty
                   ? SliverToBoxAdapter(child: _emptyState(hasKeyword))
                   : SliverGrid(
-                gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.65,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 16,
-                ),
-                delegate: SliverChildBuilderDelegate(
-                      (context, index) => _productCard(visible[index]),
-                  childCount: visible.length,
-                ),
-              ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        childAspectRatio: 0.65,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 16,
+                      ),
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) => _productCard(visible[index]),
+                        childCount: visible.length,
+                      ),
+                    ),
             ),
           ],
         ),
       ),
 
-      // BOTTOM NAVIGATION BAR
+
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
@@ -745,8 +702,8 @@ class _SearchPageState extends State<SearchPage> {
         ),
         child: BottomNavigationBar(
           backgroundColor: Colors.white,
-          selectedItemColor: green,
-          unselectedItemColor: grey,
+          selectedItemColor: AppColors.primaryGreen,
+          unselectedItemColor: AppColors.grey,
           type: BottomNavigationBarType.fixed,
           elevation: 0,
           items: const [
@@ -760,7 +717,7 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // --- EMPTY STATE ---
+
   Widget _emptyState(bool hasKeyword) {
     final popular = ProductSearchService.instance.popularKeywords;
 
@@ -773,8 +730,8 @@ class _SearchPageState extends State<SearchPage> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                  color: green.withOpacity(0.08), shape: BoxShape.circle),
-              child: Icon(Icons.search_off, size: 40, color: green),
+                  color: AppColors.primaryGreen.withOpacity(0.08), shape: BoxShape.circle),
+              child: const Icon(Icons.search_off, size: 40, color: AppColors.primaryGreen),
             ),
             const SizedBox(height: 16),
             Text(
@@ -782,26 +739,26 @@ class _SearchPageState extends State<SearchPage> {
                   ? 'No items found for "$_submittedQuery"'
                   : 'No items found',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 15, fontWeight: FontWeight.bold, color: textDark),
+              style: const TextStyle(
+                  fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textDark),
             ),
             const SizedBox(height: 8),
             Text(
               hasKeyword
                   ? (_hasActiveFilters
-                  ? 'Nothing matches your keyword together with the current filters.'
-                  : 'Try different keywords, check your spelling, or use a more general word.')
+                      ? 'Nothing matches your keyword together with the current filters.'
+                      : 'Try different keywords, check your spelling, or use a more general word.')
                   : 'Try adjusting your filters to see more items.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: grey, fontSize: 12, height: 1.4),
+              style: const TextStyle(color: AppColors.grey, fontSize: 12, height: 1.4),
             ),
             if (hasKeyword && _hasActiveFilters) ...[
               const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: _clearFiltersOnly,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: green,
-                  side: BorderSide(color: green.withOpacity(0.4)),
+                  foregroundColor: AppColors.primaryGreen,
+                  side: BorderSide(color: AppColors.primaryGreen.withOpacity(0.4)),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20)),
                 ),
@@ -810,9 +767,9 @@ class _SearchPageState extends State<SearchPage> {
             ],
             if (hasKeyword) ...[
               const SizedBox(height: 20),
-              Text('Popular searches',
+              const Text('Popular searches',
                   style: TextStyle(
-                      color: grey,
+                      color: AppColors.grey,
                       fontSize: 11,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 10),
@@ -822,19 +779,19 @@ class _SearchPageState extends State<SearchPage> {
                 runSpacing: 8,
                 children: popular
                     .map((k) => GestureDetector(
-                  onTap: () => _applySuggestion(k),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE7EADD),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(k,
-                        style: TextStyle(
-                            fontSize: 11, color: textDark)),
-                  ),
-                ))
+                          onTap: () => _applySuggestion(k),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: AppColors.logoBg,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(k,
+                                style: const TextStyle(
+                                    fontSize: 11, color: AppColors.textDark)),
+                          ),
+                        ))
                     .toList(),
               ),
             ],
@@ -844,20 +801,19 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // --- HIGHLIGHT MATCHING PART IN BOLD ---
   Widget _highlightMatch(String text, String query) {
     final q = query.toLowerCase();
     final lower = text.toLowerCase();
     final idx = lower.indexOf(q);
     if (idx < 0) {
       return Text(text,
-          style: TextStyle(fontSize: 13, color: textDark),
+          style: const TextStyle(fontSize: 13, color: AppColors.textDark),
           overflow: TextOverflow.ellipsis);
     }
     return RichText(
       overflow: TextOverflow.ellipsis,
       text: TextSpan(
-        style: TextStyle(fontSize: 13, color: textDark),
+        style: const TextStyle(fontSize: 13, color: AppColors.textDark),
         children: [
           TextSpan(text: text.substring(0, idx)),
           TextSpan(
@@ -870,13 +826,11 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // --- HELPER WIDGETS (unchanged behaviour) ---
-
   Widget _appliedChip(String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-          color: const Color(0xFFF1F1E9),
+          color: AppColors.lightGrey,
           borderRadius: BorderRadius.circular(12)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -916,16 +870,16 @@ class _SearchPageState extends State<SearchPage> {
         onTap: () => setState(() => selectedCategory = text),
         child: Container(
           padding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected ? green : Colors.white,
+            color: isSelected ? AppColors.primaryGreen : Colors.white,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: isSelected ? green : Colors.transparent),
+                color: isSelected ? AppColors.primaryGreen : Colors.transparent),
           ),
           child: Text(text,
               style: TextStyle(
-                  color: isSelected ? Colors.white : textDark,
+                  color: isSelected ? Colors.white : AppColors.textDark,
                   fontSize: 12,
                   fontWeight: FontWeight.w500)),
         ),
@@ -937,19 +891,19 @@ class _SearchPageState extends State<SearchPage> {
     return Container(
       padding: const EdgeInsets.only(left: 12, right: 6, top: 6, bottom: 6),
       decoration: BoxDecoration(
-          color: const Color(0xFFF9F9F6),
+          color: AppColors.chipBg,
           borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
             onTap: () => _applySuggestion(text),
-            child: Text(text, style: TextStyle(fontSize: 11, color: grey)),
+            child: Text(text, style: const TextStyle(fontSize: 11, color: AppColors.grey)),
           ),
           const SizedBox(width: 6),
           GestureDetector(
             onTap: () => setState(() => recentSearches.remove(text)),
-            child: Icon(Icons.close, size: 14, color: grey),
+            child: const Icon(Icons.close, size: 14, color: AppColors.grey),
           ),
         ],
       ),
@@ -964,12 +918,12 @@ class _SearchPageState extends State<SearchPage> {
       },
       child: Container(
         padding:
-        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-            color: const Color(0xFFE7EADD),
+            color: AppColors.logoBg,
             borderRadius: BorderRadius.circular(20)),
         child: Text(text,
-            style: TextStyle(fontSize: 11, color: textDark)),
+            style: const TextStyle(fontSize: 11, color: AppColors.textDark)),
       ),
     );
   }
@@ -986,7 +940,7 @@ class _SearchPageState extends State<SearchPage> {
               children: [
                 ClipRRect(
                   borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(16)),
+                      const BorderRadius.vertical(top: Radius.circular(16)),
                   child: Image.network(
                     p['img'] as String,
                     width: double.infinity,
@@ -1023,18 +977,18 @@ class _SearchPageState extends State<SearchPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(p['brand'] as String,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 10,
-                        color: textDark)),
+                        color: AppColors.textDark)),
                 const SizedBox(height: 4),
                 Text(p['name'] as String,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: textDark)),
+                        color: AppColors.textDark)),
                 const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1042,25 +996,25 @@ class _SearchPageState extends State<SearchPage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('NPR',
-                            style: TextStyle(fontSize: 9, color: grey)),
+                        const Text('NPR',
+                            style: TextStyle(fontSize: 9, color: AppColors.grey)),
                         Text('${p['price']}',
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: textDark)),
+                                color: AppColors.textDark)),
                       ],
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(p['old'] as String,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 10,
-                                color: grey,
+                                color: AppColors.grey,
                                 decoration: TextDecoration.lineThrough)),
-                        Icon(Icons.shopping_bag_outlined,
-                            size: 16, color: green),
+                        const Icon(Icons.shopping_bag_outlined,
+                            size: 16, color: AppColors.primaryGreen),
                       ],
                     ),
                   ],
@@ -1073,14 +1027,14 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  // --- FILTER SHEET (UNCHANGED) ---
+
   void _showFilterBottomSheet() {
     Set<String> tempSizes = Set.from(activeSizes);
     Set<String> tempBrands = Set.from(activeBrands);
     final TextEditingController minController =
-    TextEditingController(text: activeMinPrice?.toString() ?? '');
+        TextEditingController(text: activeMinPrice?.toString() ?? '');
     final TextEditingController maxController =
-    TextEditingController(text: activeMaxPrice?.toString() ?? '');
+        TextEditingController(text: activeMaxPrice?.toString() ?? '');
 
     showModalBottomSheet(
       context: context,
@@ -1091,10 +1045,10 @@ class _SearchPageState extends State<SearchPage> {
           builder: (BuildContext context, StateSetter setModalState) {
             return Container(
               height: MediaQuery.of(context).size.height * 0.85,
-              decoration: BoxDecoration(
-                  color: background,
+              decoration: const BoxDecoration(
+                  color: AppColors.background,
                   borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(24))),
+                      BorderRadius.vertical(top: Radius.circular(24))),
               child: Column(
                 children: [
                   Padding(
@@ -1114,9 +1068,9 @@ class _SearchPageState extends State<SearchPage> {
                               maxController.clear();
                             });
                           },
-                          child: Text('Reset',
+                          child: const Text('Reset',
                               style:
-                              TextStyle(color: grey, fontSize: 13)),
+                                  TextStyle(color: AppColors.grey, fontSize: 13)),
                         ),
                       ],
                     ),
@@ -1160,44 +1114,35 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                   Container(
                     padding: const EdgeInsets.all(16),
-                    child: SizedBox(
-                      width: double.infinity,
+                    child: CustomButton(
+                      text: 'Apply Filters',
                       height: 55,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            appliedFilters.clear();
-                            activeSizes = tempSizes;
-                            activeBrands = tempBrands;
+                      borderRadius: 30,
+                      onPressed: () {
+                        setState(() {
+                          appliedFilters.clear();
+                          activeSizes = tempSizes;
+                          activeBrands = tempBrands;
 
-                            activeMinPrice =
-                                double.tryParse(minController.text);
-                            activeMaxPrice =
-                                double.tryParse(maxController.text);
+                          activeMinPrice =
+                              double.tryParse(minController.text);
+                          activeMaxPrice =
+                              double.tryParse(maxController.text);
 
-                            for (var s in activeSizes) {
-                              appliedFilters.add('Size: $s');
-                            }
-                            for (var b in activeBrands) {
-                              appliedFilters.add('Brand: $b');
-                            }
-                            if (activeMinPrice != null ||
-                                activeMaxPrice != null) {
-                              appliedFilters.add(
-                                  'Price: ${activeMinPrice ?? 0} - ${activeMaxPrice ?? 'Any'}');
-                            }
-                          });
-                          Navigator.pop(context);
-                        },
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: green,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30))),
-                        child: const Text('Apply Filters',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold)),
-                      ),
+                          for (var s in activeSizes) {
+                            appliedFilters.add('Size: $s');
+                          }
+                          for (var b in activeBrands) {
+                            appliedFilters.add('Brand: $b');
+                          }
+                          if (activeMinPrice != null ||
+                              activeMaxPrice != null) {
+                            appliedFilters.add(
+                                'Price: ${activeMinPrice ?? 0} - ${activeMaxPrice ?? 'Any'}');
+                          }
+                        });
+                        Navigator.pop(context);
+                      },
                     ),
                   ),
                 ],
@@ -1216,7 +1161,7 @@ class _SearchPageState extends State<SearchPage> {
       children: [
         Text(title,
             style:
-            const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -1237,15 +1182,15 @@ class _SearchPageState extends State<SearchPage> {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: isSelected ? green : Colors.white,
+                  color: isSelected ? AppColors.primaryGreen : Colors.white,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: isSelected ? green : Colors.grey.shade300),
+                      color: isSelected ? AppColors.primaryGreen : Colors.grey.shade300),
                 ),
                 child: Text(opt,
                     style: TextStyle(
                         fontSize: 13,
-                        color: isSelected ? Colors.white : textDark)),
+                        color: isSelected ? Colors.white : AppColors.textDark)),
               ),
             );
           }).toList(),
@@ -1259,14 +1204,14 @@ class _SearchPageState extends State<SearchPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: 12, color: grey)),
+        Text(label, style: const TextStyle(fontSize: 12, color: AppColors.grey)),
         const SizedBox(height: 4),
         TextField(
           controller: controller,
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(fontSize: 13, color: grey),
+            hintStyle: const TextStyle(fontSize: 13, color: AppColors.grey),
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(

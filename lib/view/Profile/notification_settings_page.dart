@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../constants/colors.dart';
 import '../../services/notification_preferences_service.dart';
 import '../../services/notification_service.dart';
-import 'widgets/notification_permission_banner.dart';
+import '../../widgets/notification_permission_banner.dart';
 
 class NotificationSettingsPage extends StatefulWidget {
   const NotificationSettingsPage({super.key});
@@ -12,8 +14,6 @@ class NotificationSettingsPage extends StatefulWidget {
 }
 
 class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
-  final Color green = const Color(0xFF15583F);
-  final Color background = const Color(0xFFFAFAF3);
 
   Future<void> _toggle(NotificationCategory category, bool value) async {
     try {
@@ -36,9 +36,9 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     ];
 
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: background,
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: const Text('Notification settings', style: TextStyle(fontWeight: FontWeight.bold)),
       ),
@@ -141,7 +141,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   Widget _buildCategoryTile(NotificationCategory category, NotificationPreferencesService service, {required bool isLocked}) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      leading: Icon(category.icon, color: green),
+      leading: Icon(category.icon, color: AppColors.primaryGreen),
       title: Text(category.label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 4),
@@ -149,7 +149,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
       ),
       trailing: Switch(
         value: isLocked ? true : service.isEnabled(category),
-        activeColor: green,
+        activeTrackColor: AppColors.primaryGreen,
         onChanged: isLocked ? null : (val) => _toggle(category, val),
       ),
     );

@@ -74,7 +74,7 @@ class NotificationPreferencesService extends ChangeNotifier {
 
     final previous = _prefs[c];
     _prefs[c] = value;
-    notifyListeners(); // Optimistic update
+    notifyListeners();
 
     try {
       final prefs = await SharedPreferences.getInstance();

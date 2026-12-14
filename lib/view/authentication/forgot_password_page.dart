@@ -1,14 +1,18 @@
-
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
-import 'otp_verification_page.dart';
+
+import '../../constants/colors.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_text_field.dart';
+import '../../widgets/logo_header.dart';
+import '../../widgets/security_info_card.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  State<ForgotPasswordScreen> createState() =>
-      _ForgotPasswordScreenState();
+  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
@@ -19,10 +23,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   String completePhoneNumber = '';
 
-  final green = const Color(0xFF15583F);
-  final grey = const Color(0xFF60717A);
-  final background = const Color(0xFFFAFAF3);
-
   @override
   void dispose() {
     emailController.dispose();
@@ -30,7 +30,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  // RESET BUTTON
+
   void sendReset() {
     if (isEmail) {
       final email = emailController.text.trim();
@@ -50,8 +50,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
       );
     } else {
-      if (phoneController.text.trim().isEmpty ||
-          completePhoneNumber.isEmpty) {
+      if (phoneController.text.trim().isEmpty || completePhoneNumber.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Please enter your phone number'),
@@ -71,60 +70,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
-
-      // APP BAR
-      appBar: AppBar(
-        backgroundColor: background,
-        elevation: 0,
-        toolbarHeight: 50,
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.black,
-          ),
-        ),
-        title: Text(
-          '● FERI THRIFT',
-          style: TextStyle(
-            color: green,
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-
+      backgroundColor: AppColors.background,
+      appBar: const FeriAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Column(
             children: [
-
               const SizedBox(height: 12),
 
               // FERI THRIFT LOGO
-              Container(
-                height: 105,
-                width: 105,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE7EADD),
-                  shape: BoxShape.circle,
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/images/logo.png',
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(
-                      Icons.checkroom,
-                      color: Color(0xFF15583F),
-                      size: 50,
-                    );
-                  },
-                ),
-              ),
+              const AppLogoHeader(),
 
               const SizedBox(height: 22),
 
@@ -135,19 +91,19 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 style: TextStyle(
                   fontSize: 27,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF171717),
+                  color: AppColors.textDark,
                 ),
               ),
 
               const SizedBox(height: 10),
 
               // DESCRIPTION
-              Text(
+              const Text(
                 'Enter your registered email address\n'
-                    'or phone number to receive a reset link/code.',
+                'or phone number to receive a reset link/code.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: grey,
+                  color: AppColors.grey,
                   fontSize: 13,
                   height: 1.5,
                 ),
@@ -155,12 +111,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 25),
 
-              // EMAIL / PHONE TOGGLE
+
               Container(
                 height: 52,
                 padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F1E9),
+                  color: AppColors.lightGrey,
                   borderRadius: BorderRadius.circular(40),
                 ),
                 child: Row(
@@ -174,7 +130,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 28),
 
-              // ANIMATED INPUT FIELD
+
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 switchInCurve: Curves.easeOut,
@@ -184,78 +140,29 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     opacity: animation,
                     child: SizeTransition(
                       sizeFactor: animation,
-                      axisAlignment: -1,
+                      alignment: Alignment.topCenter,
                       child: child,
                     ),
                   );
                 },
-                child: isEmail
-                    ? _emailInput()
-                    : _phoneInput(),
+                child: isEmail ? _emailInput() : _phoneInput(),
               ),
 
               const SizedBox(height: 30),
 
-              // SEND RESET BUTTON
-              SizedBox(
-                width: double.infinity,
-                height: 58,
-                child: ElevatedButton(
-                  onPressed: sendReset,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: Colors.white,
-                    elevation: 3,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(40),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        isEmail
-                            ? 'Send Reset Link'
-                            : 'Send Reset Code',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 15),
-                      const Icon(
-                        Icons.arrow_forward,
-                        size: 25,
-                      ),
-                    ],
-                  ),
-                ),
+
+              CustomButton(
+                text: isEmail ? 'Send Reset Link' : 'Send Reset Code',
+                onPressed: sendReset,
+                icon: Icons.arrow_forward,
               ),
 
               const SizedBox(height: 35),
 
-              // SECURITY ICON
-              Icon(
-                Icons.verified_user_outlined,
-                color: green,
-                size: 95,
-              ),
-
-              const SizedBox(height: 12),
-
-              // BOTTOM INFORMATION
-              Text(
-                isEmail
-                    ? 'ⓘ  You’ll receive a reset link in your email\n'
-                    'shortly.'
-                    : 'ⓘ  You’ll receive a verification code on your\n'
-                    'phone shortly.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: grey,
-                  fontSize: 13,
-                  height: 1.5,
-                ),
+              SecurityInfoCard(
+                text: isEmail
+                    ? 'ⓘ  You’ll receive a reset link in your email\nshortly.'
+                    : 'ⓘ  You’ll receive a verification code on your\nphone shortly.',
               ),
 
               const SizedBox(height: 25),
@@ -266,7 +173,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // TOGGLE BUTTON
+
   Widget _tab(String title, IconData icon, bool email) {
     final selected = isEmail == email;
 
@@ -285,7 +192,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             duration: const Duration(milliseconds: 250),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected ? green : Colors.transparent,
+              color: selected ? AppColors.primaryGreen : Colors.transparent,
               borderRadius: BorderRadius.circular(40),
             ),
             child: Row(
@@ -293,7 +200,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               children: [
                 Icon(
                   icon,
-                  color: selected ? Colors.white : green,
+                  color: selected ? Colors.white : AppColors.primaryGreen,
                   size: 18,
                 ),
                 const SizedBox(width: 7),
@@ -302,7 +209,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     title,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: selected ? Colors.white : grey,
+                      color: selected ? Colors.white : AppColors.grey,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -316,40 +223,34 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // EMAIL INPUT
+
   Widget _emailInput() {
-    return Container(
-      key: const ValueKey('email'),
-      height: 64,
-      decoration: _inputDecoration(),
-      child: TextField(
-        controller: emailController,
-        keyboardType: TextInputType.emailAddress,
-        decoration: const InputDecoration(
-          border: InputBorder.none,
-          hintText: 'Enter your email address',
-          hintStyle: TextStyle(
-            color: Color(0xFFAAAAAA),
-            fontSize: 12,
-          ),
-          prefixIcon: Icon(
-            Icons.mail_outline,
-            color: Color(0xFF15583F),
-            size: 21,
-          ),
-          contentPadding: EdgeInsets.symmetric(vertical: 22),
-        ),
-      ),
+    return CustomTextField(
+      fieldKey: const ValueKey('email'),
+      controller: emailController,
+      hintText: 'Enter your email address',
+      prefixIcon: Icons.mail_outline,
+      keyboardType: TextInputType.emailAddress,
     );
   }
 
-  // INTERNATIONAL PHONE INPUT
+
   Widget _phoneInput() {
     return Container(
       key: const ValueKey('phone'),
       height: 64,
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: _inputDecoration(),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(40),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
       child: IntlPhoneField(
         controller: phoneController,
         initialCountryCode: 'NP',
@@ -358,14 +259,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         flagsButtonPadding: const EdgeInsets.symmetric(horizontal: 5),
         disableLengthCheck: true,
         style: const TextStyle(fontSize: 13),
-        dropdownTextStyle: TextStyle(
-          color: green,
+        dropdownTextStyle: const TextStyle(
+          color: AppColors.primaryGreen,
           fontSize: 13,
         ),
         decoration: const InputDecoration(
           hintText: 'Enter your phone number',
           hintStyle: TextStyle(
-            color: Color(0xFFAAAAAA),
+            color: AppColors.hintGrey,
             fontSize: 12,
           ),
           border: InputBorder.none,
@@ -377,21 +278,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           completePhoneNumber = phone.completeNumber;
         },
       ),
-    );
-  }
-
-  // REUSABLE INPUT DECORATION
-  BoxDecoration _inputDecoration() {
-    return BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(40),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.05),
-          blurRadius: 10,
-          offset: const Offset(0, 3),
-        ),
-      ],
     );
   }
 }

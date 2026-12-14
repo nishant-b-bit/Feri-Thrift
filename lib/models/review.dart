@@ -1,12 +1,12 @@
-/// Immutable review for a seller on a specific order.
+
 class Review {
   final String id;
   final String orderId;
   final String sellerHandle;
   final String sellerName;
   final String reviewerName;
-  final int rating; // 1..5
-  final String comment; // may be empty
+  final int rating;
+  final String comment;
   final DateTime createdAt;
 
   const Review({

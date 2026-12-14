@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../../constants/colors.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/logo_header.dart';
+import '../../widgets/security_info_card.dart';
 import 'reset_password_page.dart';
 
 class OtpVerificationPage extends StatefulWidget {
@@ -18,17 +24,13 @@ class OtpVerificationPage extends StatefulWidget {
 
 class _OtpVerificationPageState extends State<OtpVerificationPage> {
   final List<TextEditingController> _controllers =
-  List.generate(6, (_) => TextEditingController());
+      List.generate(6, (_) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
-
-  final green = const Color(0xFF15583F);
-  final grey = const Color(0xFF60717A);
-  final background = const Color(0xFFFAFAF3);
 
   @override
   void initState() {
     super.initState();
-    // Auto-focus first field when page loads
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _focusNodes[0].requestFocus();
     });
@@ -58,7 +60,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       return;
     }
 
-    // Demo: Accepts "123456"
+
     if (code == '123456') {
       Navigator.pushReplacement(
         context,
@@ -91,43 +93,16 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
-      appBar: AppBar(
-        backgroundColor: background,
-        elevation: 0,
-        toolbarHeight: 50,
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-        ),
-        title: Text(
-          '● FERI THRIFT',
-          style: TextStyle(
-            color: green,
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      backgroundColor: AppColors.background,
+      appBar: const FeriAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
               const SizedBox(height: 20),
-              Container(
-                height: 105,
-                width: 105,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE7EADD),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.lock_outline,
-                  color: green,
-                  size: 50,
-                ),
+              const AppLogoHeader(
+                centerIcon: Icons.lock_outline,
               ),
               const SizedBox(height: 25),
               const Text(
@@ -136,17 +111,17 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF171717),
+                  color: AppColors.textDark,
                 ),
               ),
               const SizedBox(height: 12),
               Text(
                 'We sent a 6-digit verification code to\n'
-                    '${widget.emailOrPhone}\n'
-                    'Enter it below to continue.',
+                '${widget.emailOrPhone}\n'
+                'Enter it below to continue.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: grey,
+                style: const TextStyle(
+                  color: AppColors.grey,
                   fontSize: 13,
                   height: 1.6,
                 ),
@@ -158,7 +133,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
               ),
               const SizedBox(height: 20),
 
-              // SIMPLE RESEND BUTTON (No Timer)
+
               TextButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -167,10 +142,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                     ),
                   );
                 },
-                child: Text(
+                child: const Text(
                   'Resend Code',
                   style: TextStyle(
-                    color: green,
+                    color: AppColors.primaryGreen,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
@@ -178,52 +153,15 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
               ),
 
               const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                height: 58,
-                child: ElevatedButton(
-                  onPressed: _otpCode.length == 6 ? _verifyOtp : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: green,
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: green.withOpacity(0.4),
-                    elevation: 3,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(40),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Verify Code',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(width: 15),
-                      Icon(Icons.arrow_forward, size: 25),
-                    ],
-                  ),
-                ),
+              CustomButton(
+                text: 'Verify Code',
+                onPressed: _otpCode.length == 6 ? _verifyOtp : null,
+                icon: Icons.arrow_forward,
               ),
               const SizedBox(height: 35),
-              Icon(
-                Icons.verified_user_outlined,
-                color: green,
-                size: 95,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'ⓘ  This code is valid for 10 minutes.\n'
+              const SecurityInfoCard(
+                text: 'ⓘ  This code is valid for 10 minutes.\n'
                     'Never share it with anyone.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: grey,
-                  fontSize: 13,
-                  height: 1.5,
-                ),
               ),
               const SizedBox(height: 25),
             ],
@@ -244,7 +182,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: filled ? green : const Color(0xFFE0E0D8),
+            color: filled ? AppColors.primaryGreen : AppColors.borderGrey,
             width: filled ? 1.6 : 1,
           ),
           boxShadow: [
@@ -262,10 +200,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
             keyboardType: TextInputType.number,
             textAlign: TextAlign.center,
             maxLength: 1,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w600,
-              color: green,
+              color: AppColors.primaryGreen,
             ),
             decoration: const InputDecoration(
               counterText: '',

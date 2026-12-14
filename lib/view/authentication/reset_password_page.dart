@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/colors.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_text_field.dart';
+import '../../widgets/logo_header.dart';
+import '../../widgets/security_info_card.dart';
+
 class ResetPasswordPage extends StatefulWidget {
   final String emailOrPhone;
   final bool isEmail;
@@ -21,10 +28,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   bool _obscureNew = true;
   bool _obscureConfirm = true;
   bool _isSuccess = false;
-
-  final green = const Color(0xFF15583F);
-  final grey = const Color(0xFF60717A);
-  final background = const Color(0xFFFAFAF3);
 
   @override
   void dispose() {
@@ -66,25 +69,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
-      appBar: AppBar(
-        backgroundColor: background,
-        elevation: 0,
-        toolbarHeight: 50,
-        centerTitle: true,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-        ),
-        title: Text(
-          '● FERI THRIFT',
-          style: TextStyle(
-            color: green,
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
+      backgroundColor: AppColors.background,
+      appBar: const FeriAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -98,18 +84,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     return Column(
       children: [
         const SizedBox(height: 20),
-        Container(
-          height: 105,
-          width: 105,
-          decoration: const BoxDecoration(
-            color: Color(0xFFE7EADD),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            Icons.lock_reset,
-            color: green,
-            size: 50,
-          ),
+        const AppLogoHeader(
+          centerIcon: Icons.lock_reset,
         ),
         const SizedBox(height: 25),
         const Text(
@@ -118,36 +94,55 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF171717),
+            color: AppColors.textDark,
           ),
         ),
         const SizedBox(height: 12),
-        Text(
+        const Text(
           'Your new password must be different\n'
-              'from previously used passwords.',
+          'from previously used passwords.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: grey, fontSize: 13, height: 1.6),
+          style: TextStyle(color: AppColors.grey, fontSize: 13, height: 1.6),
         ),
         const SizedBox(height: 30),
-        _passwordField(
+        CustomTextField(
           controller: _newPasswordController,
-          hint: 'Enter new password',
-          obscure: _obscureNew,
-          onToggle: () => setState(() => _obscureNew = !_obscureNew),
+          hintText: 'Enter new password',
+          prefixIcon: Icons.lock_outline,
+          obscureText: _obscureNew,
+          suffixIcon: IconButton(
+            icon: Icon(
+              _obscureNew
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+              color: AppColors.grey,
+              size: 20,
+            ),
+            onPressed: () => setState(() => _obscureNew = !_obscureNew),
+          ),
         ),
         const SizedBox(height: 16),
-        _passwordField(
+        CustomTextField(
           controller: _confirmPasswordController,
-          hint: 'Confirm new password',
-          obscure: _obscureConfirm,
-          onToggle: () =>
-              setState(() => _obscureConfirm = !_obscureConfirm),
+          hintText: 'Confirm new password',
+          prefixIcon: Icons.lock_outline,
+          obscureText: _obscureConfirm,
+          suffixIcon: IconButton(
+            icon: Icon(
+              _obscureConfirm
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
+              color: AppColors.grey,
+              size: 20,
+            ),
+            onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
+          ),
         ),
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1F1E9),
+            color: AppColors.lightGrey,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -160,43 +155,15 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           ),
         ),
         const SizedBox(height: 28),
-        SizedBox(
-          width: double.infinity,
-          height: 58,
-          child: ElevatedButton(
-            onPressed: _resetPassword,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: green,
-              foregroundColor: Colors.white,
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(40),
-              ),
-            ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Reset Password',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(width: 15),
-                Icon(Icons.arrow_forward, size: 25),
-              ],
-            ),
-          ),
+        CustomButton(
+          text: 'Reset Password',
+          onPressed: _resetPassword,
+          icon: Icons.arrow_forward,
         ),
         const SizedBox(height: 35),
-        Icon(Icons.verified_user_outlined, color: green, size: 95),
-        const SizedBox(height: 12),
-        Text(
-          'ⓘ  After resetting, you can log in with\n'
+        const SecurityInfoCard(
+          text: 'ⓘ  After resetting, you can log in with\n'
               'your new password.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: grey, fontSize: 13, height: 1.5),
         ),
         const SizedBox(height: 25),
       ],
@@ -211,12 +178,12 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           height: 120,
           width: 120,
           decoration: BoxDecoration(
-            color: green.withOpacity(0.12),
+            color: AppColors.primaryGreen.withOpacity(0.12),
             shape: BoxShape.circle,
           ),
-          child: Icon(
+          child: const Icon(
             Icons.check_circle_outline,
-            color: green,
+            color: AppColors.primaryGreen,
             size: 70,
           ),
         ),
@@ -226,101 +193,28 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF171717),
+            color: AppColors.textDark,
           ),
         ),
         const SizedBox(height: 12),
-        Text(
+        const Text(
           'Your password has been successfully\n'
-              'updated. Please log in with your new\n'
-              'password.',
+          'updated. Please log in with your new\n'
+          'password.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: grey, fontSize: 13, height: 1.6),
+          style: TextStyle(color: AppColors.grey, fontSize: 13, height: 1.6),
         ),
         const SizedBox(height: 45),
-        SizedBox(
-          width: double.infinity,
-          height: 58,
-          child: ElevatedButton(
-            onPressed: () {
-              // Navigate back to Login screen (Make sure the route name matches your Login Screen)
-              Navigator.of(context).popUntil((route) => route.isFirst);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: green,
-              foregroundColor: Colors.white,
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(40),
-              ),
-            ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Back to Login',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(width: 15),
-                Icon(Icons.login, size: 22),
-              ],
-            ),
-          ),
+        CustomButton(
+          text: 'Back to Login',
+          onPressed: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+          icon: Icons.login,
         ),
         const SizedBox(height: 35),
-        Icon(Icons.verified_user_outlined, color: green, size: 95),
+        const SecurityInfoCard(text: ''),
       ],
-    );
-  }
-
-  Widget _passwordField({
-    required TextEditingController controller,
-    required String hint,
-    required bool obscure,
-    required VoidCallback onToggle,
-  }) {
-    return Container(
-      height: 64,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(40),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        obscureText: obscure,
-        decoration: InputDecoration(
-          border: InputBorder.none,
-          hintText: hint,
-          hintStyle: const TextStyle(
-            color: Color(0xFFAAAAAA),
-            fontSize: 12,
-          ),
-          prefixIcon: Icon(
-            Icons.lock_outline,
-            color: green,
-            size: 21,
-          ),
-          suffixIcon: IconButton(
-            icon: Icon(
-              obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-              color: grey,
-              size: 20,
-            ),
-            onPressed: onToggle,
-          ),
-          contentPadding: const EdgeInsets.symmetric(vertical: 22),
-        ),
-      ),
     );
   }
 
@@ -329,11 +223,11 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Icon(Icons.check_circle_outline, color: green, size: 16),
+          const Icon(Icons.check_circle_outline, color: AppColors.primaryGreen, size: 16),
           const SizedBox(width: 8),
           Text(
             text,
-            style: TextStyle(color: grey, fontSize: 12),
+            style: const TextStyle(color: AppColors.grey, fontSize: 12),
           ),
         ],
       ),

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../../constants/colors.dart';
 import '../../models/address.dart';
 import '../../services/address_service.dart';
+import '../../widgets/custom_button.dart';
 
 class AddressBookPage extends StatelessWidget {
   final bool selectMode;
@@ -9,12 +12,10 @@ class AddressBookPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color green = const Color(0xFF15583F);
-
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAF3),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFAFAF3),
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: const Text('My Addresses', style: TextStyle(fontWeight: FontWeight.bold)),
       ),
@@ -57,20 +58,18 @@ class AddressBookPage extends StatelessWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: SizedBox(
-          width: double.infinity, height: 55,
-          child: ElevatedButton.icon(
-            onPressed: () => _showAddressSheet(context),
-            icon: const Icon(Icons.add, color: Colors.white),
-            label: const Text('Add new address', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
-          ),
+        child: CustomButton(
+          text: 'Add new address',
+          onPressed: () => _showAddressSheet(context),
+          icon: Icons.add,
+          isIconTrailing: false,
+          height: 55,
+          borderRadius: 30,
         ),
       ),
     );
   }
 
-  // --- DELETE DIALOG ---
   void _confirmDelete(BuildContext context, Address address) async {
     final result = await showDialog<bool>(
       context: context,
@@ -97,7 +96,6 @@ class AddressBookPage extends StatelessWidget {
     }
   }
 
-  // --- FORM BOTTOM SHEET ---
   void _showAddressSheet(BuildContext context, {Address? existing}) {
     showModalBottomSheet(
       context: context,
@@ -107,10 +105,6 @@ class AddressBookPage extends StatelessWidget {
     );
   }
 }
-
-// ==========================================
-// PRIVATE WIDGETS (Inside the same file)
-// ==========================================
 
 class _AddressCard extends StatelessWidget {
   final Address address;
@@ -125,8 +119,6 @@ class _AddressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color green = const Color(0xFF15583F);
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -135,7 +127,7 @@ class _AddressCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: address.isDefault ? green : Colors.transparent, width: 1.5),
+          border: Border.all(color: address.isDefault ? AppColors.primaryGreen : Colors.transparent, width: 1.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,8 +141,8 @@ class _AddressCard extends StatelessWidget {
                 if (address.isDefault)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: green.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
-                    child: Text('Default', style: TextStyle(color: green, fontSize: 10, fontWeight: FontWeight.bold)),
+                    decoration: BoxDecoration(color: AppColors.primaryGreen.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
+                    child: const Text('Default', style: TextStyle(color: AppColors.primaryGreen, fontSize: 10, fontWeight: FontWeight.bold)),
                   ),
               ],
             ),
@@ -195,7 +187,6 @@ class _AddressFormSheet extends StatefulWidget {
 
 class _AddressFormSheetState extends State<_AddressFormSheet> {
   final _formKey = GlobalKey<FormState>();
-  final Color green = const Color(0xFF15583F);
 
   late TextEditingController _nameController;
   late TextEditingController _phoneController;
@@ -245,10 +236,13 @@ class _AddressFormSheetState extends State<_AddressFormSheet> {
         isDefault: _isDefault,
       );
 
-      if (isEdit) service.update(newAddress);
-      else service.add(newAddress);
+      if (isEdit) {
+        service.update(newAddress);
+      } else {
+        service.add(newAddress);
+      }
 
-      Navigator.pop(context); // Close sheet
+      Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Address saved')));
     }
   }
@@ -258,7 +252,7 @@ class _AddressFormSheetState extends State<_AddressFormSheet> {
     return Container(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       decoration: const BoxDecoration(
-        color: Color(0xFFFAFAF3),
+        color: AppColors.background,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -316,18 +310,16 @@ class _AddressFormSheetState extends State<_AddressFormSheet> {
                     const SizedBox(height: 16),
                     SwitchListTile(
                       title: const Text('Set as default address', style: TextStyle(fontSize: 14)),
-                      value: _isDefault, activeColor: green,
+                      value: _isDefault, activeTrackColor: AppColors.primaryGreen,
                       onChanged: (val) => setState(() => _isDefault = val),
                       contentPadding: EdgeInsets.zero,
                     ),
                     const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity, height: 55,
-                      child: ElevatedButton(
-                        onPressed: _save,
-                        style: ElevatedButton.styleFrom(backgroundColor: green, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
-                        child: const Text('Save Address', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                      ),
+                    CustomButton(
+                      text: 'Save Address',
+                      onPressed: _save,
+                      height: 55,
+                      borderRadius: 30,
                     ),
                   ],
                 ),
