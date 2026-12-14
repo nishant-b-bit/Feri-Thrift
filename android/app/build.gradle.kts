@@ -9,10 +9,11 @@ plugins {
 
 android {
     namespace = "com.example.feri_thrift"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // Changed to 34 (or you can use 35)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true // <-- ADDED THIS LINE
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -49,4 +50,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// ADD THIS BLOCK AT THE VERY BOTTOM OF THE FILE
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
