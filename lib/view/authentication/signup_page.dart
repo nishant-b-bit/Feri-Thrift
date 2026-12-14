@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:feri_thrift/constants/colors.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -16,17 +16,16 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAF3),
+      backgroundColor: AppColors.offWhite,
 
-      // App Bar - No logo here
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFAFAF3),
+        backgroundColor: AppColors.offWhite,
         elevation: 0,
         leading: const Icon(Icons.arrow_back),
         title: const Text(
           "● FERITHRIFT",
           style: TextStyle(
-            color: Color(0xFF073D2E),
+            color: AppColors.primaryDark,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -34,17 +33,15 @@ class _SignupScreenState extends State<SignupScreen> {
         centerTitle: true,
       ),
 
-      // Signup Page Body
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             const SizedBox(height: 15),
 
-            // Feri Thrift Logo
             CircleAvatar(
               radius: 43,
-              backgroundColor: const Color(0xFFE5E8DE),
+              backgroundColor: AppColors.softGreenBg,
               child: ClipOval(
                 child: Image.asset(
                   'assets/image/img.png',
@@ -57,7 +54,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 20),
 
-            // Create Account Heading
             const Text(
               "Create Your Account",
               style: TextStyle(
@@ -80,16 +76,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 25),
 
-            // Account Type Selection
             Container(
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: const Color(0xFFECEFE5),
+                color: AppColors.lightSage,
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Row(
                 children: [
-                  // Thrift Explorer
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
@@ -99,8 +93,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: explorerSelected
-                            ? const Color(0xFF244F3E)
-                            : const Color(0xFFECEFE5),
+                            ? AppColors.primaryMedium
+                            : AppColors.lightSage,
                         foregroundColor: explorerSelected
                             ? Colors.white
                             : Colors.black,
@@ -110,7 +104,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
 
-                  // Wardrobe Seller
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
@@ -120,8 +113,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: !explorerSelected
-                            ? const Color(0xFF244F3E)
-                            : const Color(0xFFECEFE5),
+                            ? AppColors.primaryMedium
+                            : AppColors.lightSage,
                         foregroundColor: !explorerSelected
                             ? Colors.white
                             : Colors.black,
@@ -136,7 +129,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 25),
 
-            // Full Name
             const Align(
               alignment: Alignment.centerLeft,
               child: Text("Full Name"),
@@ -149,7 +141,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 hintText: "e.g. Salina Shakya",
                 prefixIcon: const Icon(Icons.person_outline),
                 filled: true,
-                fillColor: const Color(0xFFF2F3EA),
+                fillColor: AppColors.cardLight,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide.none,
@@ -159,7 +151,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 18),
 
-            // Mobile Number
             const Align(
               alignment: Alignment.centerLeft,
               child: Text("Mobile Number"),
@@ -173,7 +164,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 hintText: "+977 98XXXXXXXX",
                 prefixIcon: const Icon(Icons.phone_android),
                 filled: true,
-                fillColor: const Color(0xFFF2F3EA),
+                fillColor: AppColors.cardLight,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide.none,
@@ -183,7 +174,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 18),
 
-            // Email Address
             const Align(
               alignment: Alignment.centerLeft,
               child: Text("Email Address"),
@@ -197,7 +187,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 hintText: "example@gmail.com",
                 prefixIcon: const Icon(Icons.email_outlined),
                 filled: true,
-                fillColor: const Color(0xFFF2F3EA),
+                fillColor: AppColors.cardLight,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide.none,
@@ -207,7 +197,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 18),
 
-            // Create Password
             const Align(
               alignment: Alignment.centerLeft,
               child: Text("Create Password"),
@@ -233,7 +222,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 filled: true,
-                fillColor: const Color(0xFFF2F3EA),
+                fillColor: AppColors.cardLight,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide.none,
@@ -243,13 +232,12 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 20),
 
-            // Terms and Conditions
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Checkbox(
                   value: agreed,
-                  activeColor: const Color(0xFF073D2E),
+                  activeColor: AppColors.primaryDark,
                   onChanged: (value) {
                     setState(() {
                       agreed = value!;
@@ -272,14 +260,13 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 15),
 
-            // Create Account Button
             SizedBox(
               width: double.infinity,
               height: 55,
               child: ElevatedButton(
                 onPressed: agreed ? () {} : null,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF244F3E),
+                  backgroundColor: AppColors.primaryMedium,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(30),
@@ -294,7 +281,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 25),
 
-            // OR Sign Up With
             const Row(
               children: [
                 Expanded(child: Divider()),
@@ -308,14 +294,13 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 20),
 
-            // Google Button
             SizedBox(
               width: double.infinity,
               height: 55,
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF2F3EA),
+                  backgroundColor: AppColors.cardLight,
                   foregroundColor: Colors.black,
                   elevation: 0,
                 ),
@@ -325,7 +310,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
             const SizedBox(height: 25),
 
-            // Navigate to Login
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -338,7 +322,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: const Text(
                     "Sign In",
                     style: TextStyle(
-                      color: Color(0xFF073D2E),
+                      color: AppColors.primaryDark,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'full_screen_image_viewer.dart';
 
@@ -24,8 +23,6 @@ class _ProductImageGalleryState
   Widget build(BuildContext context) {
     return Column(
       children: [
-
-        // Main image
         GestureDetector(
           onTap: () {
             Navigator.push(
@@ -69,7 +66,6 @@ class _ProductImageGalleryState
 
         const SizedBox(height: 12),
 
-        // Image counter
         Text(
           '${selectedIndex + 1} / ${widget.images.length}',
           style: const TextStyle(
@@ -80,7 +76,6 @@ class _ProductImageGalleryState
 
         const SizedBox(height: 12),
 
-        // Thumbnail images
         SizedBox(
           height: 75,
 

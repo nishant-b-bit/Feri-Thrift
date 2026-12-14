@@ -1,18 +1,18 @@
-
 import 'package:flutter/material.dart';
+import 'package:feri_thrift/constants/colors.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  final Color green = const Color(0xFF245C48);
+  final Color green = AppColors.primaryLight;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F2),
+      backgroundColor: AppColors.homeBg,
 
-      // App Bar
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F7F2),
+        backgroundColor: AppColors.homeBg,
 
         title: Row(
           children: [
@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
             const Text(
               'Feri Thrift',
               style: TextStyle(
-                color: Color(0xFF245C48),
+                color: AppColors.primaryLight,
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -43,7 +43,6 @@ class HomePage extends StatelessWidget {
         ],
       ),
 
-      // Home Page Content
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -51,7 +50,6 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
 
-              // Search Bar
               TextField(
                 decoration: InputDecoration(
                   hintText: 'Search clothes, brands and styles...',
@@ -68,54 +66,52 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // Promotional Banner
-          Container(
-            height: 160,
-            width: double.infinity,
-            padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              image: const DecorationImage(
-                image: AssetImage('assets/image/img_1.png'),
-                fit: BoxFit.cover,
+              Container(
+                height: 160,
+                width: double.infinity,
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  image: const DecorationImage(
+                    image: AssetImage('assets/image/img_1.png'),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'SAVE THE PLANET',
+                      style: TextStyle(color: Colors.white, fontSize: 11),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Give Clothes a\nSecond Life.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Discover pre-loved fashion and give it a new home.',
+                      style: TextStyle(color: Colors.white, fontSize: 11),
+                    ),
+                    Spacer(),
+                    Text(
+                      'Explore Collection  →',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'SAVE THE PLANET',
-                  style: TextStyle(color: Colors.white, fontSize: 11),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Give Clothes a\nSecond Life.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Discover pre-loved fashion and give it a new home.',
-                  style: TextStyle(color: Colors.white, fontSize: 11),
-                ),
-                Spacer(),
-                Text(
-                  'Explore Collection  →',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
 
               const SizedBox(height: 20),
 
-              // Shop by Category
               const Text(
                 'Shop by Category',
                 style: TextStyle(
@@ -137,7 +133,6 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // Trending Now
               const Text(
                 'Trending Now',
                 style: TextStyle(
@@ -192,7 +187,6 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // New Arrivals
               const Text(
                 'New Arrivals',
                 style: TextStyle(
@@ -225,7 +219,6 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // Featured Sellers
               const Text(
                 'Featured Sellers',
                 style: TextStyle(
@@ -246,7 +239,6 @@ class HomePage extends StatelessWidget {
         ),
       ),
 
-      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 0,
         selectedItemColor: green,
@@ -274,7 +266,6 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // Category Widget
   Widget category(IconData icon, String name) {
     return Expanded(
       child: Column(
@@ -297,7 +288,6 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // Product Widget
   Widget product(String name, String price, Color imageColor) {
     return Container(
       decoration: BoxDecoration(
@@ -354,7 +344,7 @@ class HomePage extends StatelessWidget {
                 Text(
                   price,
                   style: const TextStyle(
-                    color: Color(0xFF245C48),
+                    color: AppColors.primaryLight,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
@@ -367,7 +357,6 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // Seller Widget
   Widget seller(String name) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -379,8 +368,8 @@ class HomePage extends StatelessWidget {
       child: Row(
         children: [
           const CircleAvatar(
-            backgroundColor: Color(0xFFDCE8D9),
-            child: Icon(Icons.store, color: Color(0xFF245C48)),
+            backgroundColor: AppColors.sageCard,
+            child: Icon(Icons.store, color: AppColors.primaryLight),
           ),
           const SizedBox(width: 10),
           Expanded(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'widgets/product_image_gallery.dart';
 
@@ -27,7 +26,6 @@ class ProductGalleryScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Product image gallery
             ProductImageGallery(images: productImages),
 
             const SizedBox(height: 20),

@@ -3,18 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:feri_thrift/constants/colors.dart';
 
 void main() => runApp(const FeriThriftApp());
-
-class AppColors {
-  static const green = Color(0xFF1F4D36);
-  static const cream = Color(0xFFFAF8F1);
-  static const sand = Color(0xFFF0EFE4);
-  static const sage = Color(0xFFDFE8DD);
-  static const border = Color(0xFFE6E1D2);
-  static const text = Color(0xFF1C221E);
-  static const muted = Color(0xFF565E57);
-}
 
 class FeriThriftApp extends StatelessWidget {
   const FeriThriftApp({super.key});
@@ -55,7 +46,6 @@ class Product {
   final String match;
 }
 
-// Sample data. Replace with the response from your image search API.
 const sampleResults = [
   Product('Vintage 90s Detroit Canvas Jacket', 'NPR 3,850', '[Match %]'),
   Product('[Item name]', 'NPR [price]', '[Match %]'),
@@ -82,7 +72,7 @@ class _SearchByPhotoPageState extends State<SearchByPhotoPage> {
         maxWidth: 1600,
         imageQuality: 85,
       );
-      if (file == null) return; // user cancelled
+      if (file == null) return;
       final bytes = await file.readAsBytes();
       if (!mounted) return;
       setState(() {
@@ -100,7 +90,6 @@ class _SearchByPhotoPageState extends State<SearchByPhotoPage> {
   }
 
   void _search() {
-    // TODO: upload _photo to your backend and show the returned items.
     setState(() => _step = SearchStep.results);
   }
 
@@ -142,7 +131,6 @@ class _SearchByPhotoPageState extends State<SearchByPhotoPage> {
           ],
         ),
       ),
-      // The action buttons stay pinned directly above the navigation bar.
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -308,7 +296,6 @@ class _BrandHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
       child: Row(
         children: [
-          // Swap for Image.asset('assets/logo.png') when you add your logo.
           const CircleAvatar(
             radius: 19,
             backgroundColor: AppColors.green,
@@ -377,7 +364,7 @@ class _TitleBar extends StatelessWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(width: 48), // keeps the title centred
+          const SizedBox(width: 48),
         ],
       ),
     );
@@ -430,7 +417,7 @@ class _DashedBorderPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF9FB3A4)
+      ..color = AppColors.dashedBorder
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final path = Path()
@@ -507,7 +494,7 @@ class _TipsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: _cardDecoration(color: const Color(0xFFF6F3E6)),
+      decoration: _cardDecoration(color: AppColors.tipsCardBg),
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -632,9 +619,7 @@ class _BottomBar extends StatelessWidget {
       selectedIndex: 2,
       backgroundColor: Colors.white,
       indicatorColor: AppColors.sage,
-      onDestinationSelected: (index) {
-        // TODO: navigate to the other tabs.
-      },
+      onDestinationSelected: (index) {},
       destinations: const [
         NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
         NavigationDestination(

@@ -190,5 +190,3 @@ class PointSystemScreen extends StatelessWidget {
   }
 }
 
-// Import the redemption screen at the top of this file
-

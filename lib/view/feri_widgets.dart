@@ -1,17 +1,7 @@
-
 import 'package:flutter/material.dart';
+import 'package:feri_thrift/constants/colors.dart';
+export 'package:feri_thrift/constants/colors.dart';
 
-// Feri Thrift theme colours
-class FeriColors {
-  static const Color background = Color(0xFFF7F6EC);
-  static const Color primary = Color(0xFF204F3C);
-  static const Color secondary = Color(0xFFA6B59A);
-  static const Color card = Color(0xFFEFEFE3);
-  static const Color text = Color(0xFF252820);
-  static const Color muted = Color(0xFF85877D);
-}
-
-// Common app bar
 class FeriAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   final String title;
@@ -39,7 +29,6 @@ class FeriAppBar extends StatelessWidget
   Size get preferredSize => const Size.fromHeight(60);
 }
 
-// Reusable section heading
 class FeriSectionTitle extends StatelessWidget {
   final String title;
 
@@ -61,7 +50,6 @@ class FeriSectionTitle extends StatelessWidget {
   }
 }
 
-// Reusable green button
 class FeriButton extends StatelessWidget {
   final String title;
   final VoidCallback onPressed;
@@ -98,7 +86,6 @@ class FeriButton extends StatelessWidget {
   }
 }
 
-// Product image placeholder
 class ProductImage extends StatelessWidget {
   final double height;
 
@@ -113,7 +100,7 @@ class ProductImage extends StatelessWidget {
       height: height,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFE5E0D1),
+        color: AppColors.imagePlaceholder,
         borderRadius: BorderRadius.circular(14),
       ),
       child: const Icon(
@@ -125,7 +112,6 @@ class ProductImage extends StatelessWidget {
   }
 }
 
-// Reusable specification row
 class SpecificationRow extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -162,7 +148,6 @@ class SpecificationRow extends StatelessWidget {
   }
 }
 
-// Common seller profile picture placeholder
 class SellerAvatar extends StatelessWidget {
   const SellerAvatar({super.key});
 
@@ -179,4 +164,3 @@ class SellerAvatar extends StatelessWidget {
     );
   }
 }
-
