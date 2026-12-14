@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-<<<<<<< HEAD
-<<<<<<< HEAD
   AppColors._();
 
   static const Color primary = Color(0xFF073D2E);
@@ -29,25 +27,19 @@ class AppColors {
 
   static const Color adminPrimary = Color(0xFF073D2E);
   static const Color adminCard = Color(0xFFF2F3EA);
-=======
-  static const background = Color(0xFFF0E6D6); // cream
-  static const primary = Color(0xFF234E3C); // deep green
-  static const field = Color(0xFFE3D3B8); // light tan (input fields)
-  static const muted = Color(0xFF6B6354); // warm grey-brown text
-  static const chip = Color(0xFFD9C4A5); // tan
-  static const accent = Color(0xFFB76E4B); // terracotta
-  static const card = Color(0xFFFAF5EB); // soft white-cream
+
+  static const Color field = Color(0xFFE3D3B8);
+  static const Color muted = Color(0xFF6B6354);
+  static const Color chip = Color(0xFFD9C4A5);
+  static const Color accent = Color(0xFFB76E4B);
+  static const Color card = Color(0xFFEFEFE3);
 
   // Semantic Feedback Colors
-  static const success = Color(0xFF2E7D32); // success green
-  static const error = Color(0xFFC62828); // error red
-  static const warning = Color(0xFFEF6C00); // warning orange
-  static const info = Color(0xFF1565C0); // info blue
->>>>>>> origin/rojan-lamichhane
-=======
-  AppColors._();
+  static const Color success = Color(0xFF2E7D32);
+  static const Color error = Color(0xFFC62828);
+  static const Color warning = Color(0xFFEF6C00);
+  static const Color info = Color(0xFF1565C0);
 
-  static const Color primary = Color(0xFF204F3C);
   static const Color primaryDark = Color(0xFF073D2E);
   static const Color primaryLight = Color(0xFF245C48);
   static const Color primaryMedium = Color(0xFF244F3E);
@@ -59,24 +51,19 @@ class AppColors {
   static const Color sageCard = Color(0xFFDCE8D9);
   static const Color softGreenBg = Color(0xFFE5E8DE);
 
-  static const Color background = Color(0xFFF7F6EC);
   static const Color cream = Color(0xFFFAF8F1);
   static const Color offWhite = Color(0xFFFAFAF3);
   static const Color sand = Color(0xFFF0EFE4);
   static const Color homeBg = Color(0xFFF7F7F2);
 
-  static const Color card = Color(0xFFEFEFE3);
   static const Color cardLight = Color(0xFFF2F3EA);
   static const Color imagePlaceholder = Color(0xFFE5E0D1);
   static const Color imageBg = Color(0xFFECE9DC);
 
   static const Color text = Color(0xFF252820);
-  static const Color textDark = Color(0xFF1C221E);
   static const Color textBrown = Color(0xFF4A3A2A);
-  static const Color muted = Color(0xFF85877D);
   static const Color textMuted = Color(0xFF565E57);
 
-  static const Color border = Color(0xFFE6E1D2);
   static const Color dashedBorder = Color(0xFF9FB3A4);
 
   static const Color danger = Color(0xFF9B2C24);
@@ -96,5 +83,4 @@ class FeriColors {
   static const Color card = Color(0xFFEFEFE3);
   static const Color text = Color(0xFF252820);
   static const Color muted = Color(0xFF85877D);
->>>>>>> origin/Riyush-Awal
 }
