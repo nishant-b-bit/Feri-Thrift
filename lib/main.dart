@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-<<<<<<< HEAD
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'constants/colors.dart';
@@ -10,12 +9,6 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-=======
-import 'package:feri_thrift/view/Dashboard/seller/seller_dashboard_screen.dart';
-
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
->>>>>>> origin/rojan-lamichhane
   runApp(const MyApp());
 }
 
@@ -24,7 +17,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Feri Thrift',
@@ -35,11 +27,6 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
       home: const AdminDashboardScreen(),
-=======
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: SellerDashboardScreen(),
->>>>>>> origin/rojan-lamichhane
     );
   }
 }
