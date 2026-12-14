@@ -1,484 +1,142 @@
 import 'package:flutter/material.dart';
-
 import 'package:feri_thrift/constants/colors.dart';
-import 'package:feri_thrift/constants/app_image.dart';
 
-import 'package:feri_thrift/view/Dashboard/seller/Earnings/earnings_screen.dart';
-import 'package:feri_thrift/view/Dashboard/seller/Settings/smart_price_screen.dart';
-import 'package:feri_thrift/view/Dashboard/seller/Listing/my_listing_screen.dart';
-
-class SellerAnalyticsScreen extends StatefulWidget {
+class SellerAnalyticsScreen extends StatelessWidget {
   const SellerAnalyticsScreen({super.key});
-
-  @override
-  State<SellerAnalyticsScreen> createState() => _SellerAnalyticsScreenState();
-}
-
-class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
-  String _selectedRange = '30 Days';
-
-  final List<String> _ranges = [
-    '7 Days',
-    '30 Days',
-    '3 Months',
-    '1 Year',
-  ];
-
-  final List<double> _salesData = [
-    65,
-    80,
-    55,
-    95,
-    78,
-    110,
-    88,
-  ];
-
-  final List<String> _days = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun',
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.primary,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            color: AppColors.primary,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: const Text(
-          'Store Analytics',
-          style: TextStyle(
-            color: AppColors.primary,
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.payments_outlined,
-              color: AppColors.primary,
-            ),
-            tooltip: 'View Earnings',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const EarningsScreen(),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildDateFilter(),
-              const SizedBox(height: 22),
-              _buildAIRecommendation(),
-              const SizedBox(height: 24),
-              _buildSectionTitle(
-                'Store Performance',
-                'Your store overview',
-              ),
-              const SizedBox(height: 14),
-              GridView.count(
-                crossAxisCount: 2,
-                crossAxisSpacing: 14,
-                mainAxisSpacing: 14,
-                childAspectRatio: 1.4,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  _buildMetricCard(
-                    title: 'Total Views',
-                    value: '1,420',
-                    change: '+18.5%',
-                    isPositive: true,
-                    icon: Icons.remove_red_eye_outlined,
-                  ),
-                  _buildMetricCard(
-                    title: 'Store Visits',
-                    value: '584',
-                    change: '+12.3%',
-                    isPositive: true,
-                    icon: Icons.storefront_outlined,
-                  ),
-                  _buildMetricCard(
-                    title: 'Conversion Rate',
-                    value: '4.8%',
-                    change: '+0.9%',
-                    isPositive: true,
-                    icon: Icons.percent,
-                  ),
-                  _buildMetricCard(
-                    title: 'Avg. Order Value',
-                    value: 'Rs. 2,150',
-                    change: '-2.1%',
-                    isPositive: false,
-                    icon: Icons.shopping_cart_outlined,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 28),
-              _buildSectionTitle(
-                'Sales Performance',
-                'Weekly sales overview',
-              ),
-              const SizedBox(height: 18),
-              _buildSalesChart(),
-              const SizedBox(height: 30),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Top Performing Items',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const MyListingScreen(),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      'View All',
-                      style: TextStyle(
-                        color: AppColors.accent,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              _buildTopProductItem(
-                image: AppImage.jacket,
-                name: 'Vintage Denim Jacket',
-                views: '245 views',
-                sales: '12 sales',
-                price: 'Rs. 2,400',
-              ),
-              const SizedBox(height: 12),
-              _buildTopProductItem(
-                image: AppImage.floralDress,
-                name: 'Floral Summer Dress',
-                views: '189 views',
-                sales: '9 sales',
-                price: 'Rs. 1,500',
-              ),
-              const SizedBox(height: 12),
-              _buildTopProductItem(
-                image: AppImage.leatherBoots,
-                name: 'Classic Leather Boots',
-                views: '156 views',
-                sales: '7 sales',
-                price: 'Rs. 3,200',
-              ),
-              const SizedBox(height: 25),
-            ],
-          ),
+          'Seller Insights & Analytics',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
-    );
-  }
-
-  // DATE FILTER
-  Widget _buildDateFilter() {
-    return SizedBox(
-      height: 40,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: _ranges.length,
-        itemBuilder: (context, index) {
-          final range = _ranges[index];
-          final isSelected = range == _selectedRange;
-
-          return Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: ChoiceChip(
-              label: Text(
-                range,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : AppColors.primary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
-              ),
-              selected: isSelected,
-              selectedColor: AppColors.primary,
-              backgroundColor: AppColors.card,
-              onSelected: (value) {
-                if (value) {
-                  setState(() {
-                    _selectedRange = range;
-                  });
-                }
-              },
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  // SECTION TITLE
-  Widget _buildSectionTitle(String title, String subtitle) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.muted,
-          ),
-        ),
-      ],
-    );
-  }
-
-  // METRIC CARD
-  Widget _buildMetricCard({
-    required String title,
-    required String value,
-    required String change,
-    required bool isPositive,
-    required IconData icon,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.chip),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Icon(icon, size: 21, color: AppColors.primary),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 3,
-                ),
-                decoration: BoxDecoration(
-                  color: isPositive
-                      ? Colors.green.shade100
-                      : Colors.red.shade100,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  change,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: isPositive
-                        ? Colors.green.shade900
-                        : Colors.red.shade900,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.muted,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  // SALES CHART
-  Widget _buildSalesChart() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.chip),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Weekly Activity',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: AppColors.primary,
-            ),
-          ),
-          const SizedBox(height: 20),
-          SizedBox(
-            height: 140,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List.generate(
-                _salesData.length,
-                    (index) {
-                  final value = _salesData[index];
-                  final heightFactor = value / 120;
-
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        width: 25,
-                        height: 110 * heightFactor,
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              AppColors.primary,
-                              AppColors.accent,
-                            ],
-                            begin: Alignment.bottomCenter,
-                            end: Alignment.topCenter,
-                          ),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        _days[index],
-                        style: const TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.muted,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // AI RECOMMENDATION
-  Widget _buildAIRecommendation() {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const SmartPriceScreen(),
-          ),
-        );
-      },
-      child: Container(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: AppColors.accent.withValues(alpha: 0.4),
-          ),
-        ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Time range selector
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.chip.withOpacity(0.5)),
               ),
-              child: const Icon(
-                Icons.auto_awesome,
-                color: AppColors.accent,
-                size: 24,
-              ),
-            ),
-            const SizedBox(width: 14),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'AI Growth Recommendation',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  SizedBox(height: 5),
-                  Text(
-                    'Your Jackets & Outerwear category is getting '
-                        '45% more views on weekends. Tap to open Smart Price rules!',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: AppColors.muted,
-                      height: 1.5,
-                    ),
-                  ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: const [
+                  Text('Time period: Last 30 Days', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                  Icon(Icons.calendar_today, size: 16, color: AppColors.primary),
                 ],
               ),
             ),
-            const Icon(
-              Icons.arrow_forward_ios,
-              color: AppColors.accent,
-              size: 15,
+
+            const SizedBox(height: 16),
+
+            // Key Performance Indicators Grid
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+              childAspectRatio: 1.6,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              children: const [
+                _KpiCard(
+                  title: 'Total Listing Views',
+                  value: '2,480',
+                  change: '+18.2%',
+                  icon: Icons.remove_red_eye,
+                ),
+                _KpiCard(
+                  title: 'Conversion Rate',
+                  value: '4.2%',
+                  change: '+0.5%',
+                  icon: Icons.shopping_bag,
+                ),
+                _KpiCard(
+                  title: 'Avg Order Value',
+                  value: '\$78.50',
+                  change: '+\$4.20',
+                  icon: Icons.attach_money,
+                ),
+                _KpiCard(
+                  title: 'Repeat Buyers',
+                  value: '24%',
+                  change: '+3.1%',
+                  icon: Icons.people_alt,
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 24),
+
+            // Category breakdown bar visual
+            const Text(
+              'SALES BY CATEGORY',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+                color: AppColors.accent,
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.chip.withOpacity(0.5)),
+              ),
+              child: Column(
+                children: const [
+                  _CategoryProgressRow(category: 'Outerwear & Jackets', percentage: 0.45, label: '45% (\$665.00)'),
+                  SizedBox(height: 10),
+                  _CategoryProgressRow(category: 'Sweaters & Knits', percentage: 0.30, label: '30% (\$444.00)'),
+                  SizedBox(height: 10),
+                  _CategoryProgressRow(category: 'Footwear & Boots', percentage: 0.15, label: '15% (\$222.00)'),
+                  SizedBox(height: 10),
+                  _CategoryProgressRow(category: 'Vintage Accessories', percentage: 0.10, label: '10% (\$151.50)'),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Top performing items
+            const Text(
+              'TOP PERFORMING LISTINGS',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+                color: AppColors.accent,
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            _buildTopItemTile(
+              rank: '#1',
+              title: '90s Vintage Leather Biker Jacket',
+              views: '420 views',
+              likes: '68 likes',
+              earnings: '\$145.00',
+            ),
+            _buildTopItemTile(
+              rank: '#2',
+              title: 'Retro Oversized Knit Sweater',
+              views: '290 views',
+              likes: '45 likes',
+              earnings: '\$58.00',
             ),
           ],
         ),
@@ -486,104 +144,148 @@ class _SellerAnalyticsScreenState extends State<SellerAnalyticsScreen> {
     );
   }
 
-  // TOP PRODUCT ITEM
-  Widget _buildTopProductItem({
-    required String image,
-    required String name,
+  Widget _buildTopItemTile({
+    required String rank,
+    required String title,
     required String views,
-    required String sales,
-    required String price,
+    required String likes,
+    required String earnings,
   }) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColors.chip),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.chip.withOpacity(0.4)),
       ),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              image,
-              width: 65,
-              height: 65,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  width: 65,
-                  height: 65,
-                  color: AppColors.chip,
-                  child: const Icon(
-                    Icons.image_not_supported_outlined,
-                    color: AppColors.muted,
-                  ),
-                );
-              },
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              rank,
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
             ),
           ),
-          const SizedBox(width: 13),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name,
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
                 ),
-                const SizedBox(height: 7),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.visibility_outlined,
-                      size: 13,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      views,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: AppColors.muted,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Icon(
-                      Icons.shopping_bag_outlined,
-                      size: 13,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      sales,
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: AppColors.muted,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  price,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.accent,
-                  ),
-                ),
+                const SizedBox(height: 2),
+                Text('$views • $likes', style: const TextStyle(fontSize: 11, color: AppColors.muted)),
               ],
             ),
           ),
+          Text(
+            earnings,
+            style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 14),
+          ),
         ],
       ),
+    );
+  }
+}
+
+class _KpiCard extends StatelessWidget {
+  final String title;
+  final String value;
+  final String change;
+  final IconData icon;
+
+  const _KpiCard({
+    required this.title,
+    required this.value,
+    required this.change,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.chip.withOpacity(0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Icon(icon, size: 18, color: AppColors.primary),
+              Text(
+                change,
+                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 11, color: AppColors.muted),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryProgressRow extends StatelessWidget {
+  final String category;
+  final double percentage;
+  final String label;
+
+  const _CategoryProgressRow({
+    required this.category,
+    required this.percentage,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(category, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+            Text(label, style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: percentage,
+            minHeight: 8,
+            backgroundColor: AppColors.chip.withOpacity(0.4),
+            color: AppColors.primary,
+          ),
+        ),
+      ],
     );
   }
 }
