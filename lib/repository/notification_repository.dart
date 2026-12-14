@@ -3,14 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'notification_preferences_service.dart';
+import 'notification_preferences_repository.dart';
 import 'notification_router.dart';
 
 enum PermissionState { granted, denied, permanentlyDenied }
 
-class NotificationService with WidgetsBindingObserver {
-  static final NotificationService instance = NotificationService._internal();
-  NotificationService._internal();
+class NotificationRepository with WidgetsBindingObserver {
+  static final NotificationRepository instance = NotificationRepository._internal();
+  NotificationRepository._internal();
 
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
 
@@ -27,7 +27,6 @@ class NotificationService with WidgetsBindingObserver {
       android: initializationSettingsAndroid,
     );
 
-    // CORRECT SYNTAX FOR V19.0.0+
     await _localNotifications.initialize(
       settings: initializationSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
@@ -78,7 +77,7 @@ class NotificationService with WidgetsBindingObserver {
   }
 
   Future<PermissionState> requestPermission() async {
-    final status = await Permission.notification.request();
+    await Permission.notification.request();
     final result = await checkPermission();
     permissionState.value = result;
     return result;
@@ -102,13 +101,12 @@ class NotificationService with WidgetsBindingObserver {
   Future<void> unregisterDevice() async {
     isRegistered = false;
     await _localNotifications.cancelAll();
-    debugPrint("Push notifications unregistered and tray cleared");
   }
 
   Future<bool> deliver(NotificationCategory category, String title, String body, {NotificationPayload? payload}) async {
     if (!isRegistered) return false;
     if (permissionState.value != PermissionState.granted) return false;
-    if (!NotificationPreferencesService.instance.isEnabled(category)) return false;
+    if (!NotificationPreferencesRepository.instance.isEnabled(category)) return false;
 
     final androidDetails = AndroidNotificationDetails(
       category.name,
@@ -118,7 +116,6 @@ class NotificationService with WidgetsBindingObserver {
       priority: Priority.high,
     );
 
-
     await _localNotifications.show(
       id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
       title: title,
@@ -127,7 +124,6 @@ class NotificationService with WidgetsBindingObserver {
       payload: payload?.toJson(),
     );
 
-    debugPrint("Notification delivered: $title");
     return true;
   }
 

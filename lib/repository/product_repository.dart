@@ -1,9 +1,8 @@
-import '../models/product.dart';
+import '../model/product.dart';
 
-class ProductService {
-  static final ProductService instance = ProductService._();
-  ProductService._();
-
+class ProductRepository {
+  static final ProductRepository instance = ProductRepository._();
+  ProductRepository._();
 
   final List<Product> _products = [
     Product(id: '1', title: 'Vintage Jacket', price: 3800),
@@ -21,7 +20,6 @@ class ProductService {
   void updatePrice(String id, double newPrice) {
     final index = _products.indexWhere((p) => p.id == id);
     if (index != -1) {
-
       _products[index] = Product(
         id: _products[index].id,
         title: _products[index].title,

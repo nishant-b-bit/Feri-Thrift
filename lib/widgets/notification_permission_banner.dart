@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../services/notification_service.dart';
+
+import '../repository/notification_repository.dart';
+import '../viewmodel/notification_view_model.dart';
 
 class NotificationPermissionBanner extends StatelessWidget {
   const NotificationPermissionBanner({super.key});
@@ -7,7 +9,7 @@ class NotificationPermissionBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<PermissionState>(
-      valueListenable: NotificationService.instance.permissionState,
+      valueListenable: NotificationViewModel.instance.permissionState,
       builder: (context, state, child) {
         if (state == PermissionState.granted) return const SizedBox.shrink();
 
@@ -40,9 +42,9 @@ class NotificationPermissionBanner extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         if (isPermanent) {
-                          NotificationService.instance.openSystemSettings();
+                          NotificationViewModel.instance.openSystemSettings();
                         } else {
-                          NotificationService.instance.requestPermission();
+                          NotificationViewModel.instance.requestPermission();
                         }
                       },
                       child: Text(

@@ -1,9 +1,8 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
-import '../../services/product_search_service.dart';
+import '../../repository/product_search_repository.dart';
 import '../../widgets/custom_button.dart';
 import 'saved_searches_page.dart';
 
@@ -23,29 +22,24 @@ class _SearchPageState extends State<SearchPage> {
   Timer? _debounce;
   bool _showSuggestions = false;
 
-
   List<String> appliedFilters = [];
-
 
   Set<String> activeSizes = {};
   Set<String> activeBrands = {};
   double? activeMinPrice;
   double? activeMaxPrice;
 
-
   String selectedCategory = 'All';
 
-
   List<String> recentSearches = [];
-
 
   final List<Map<String, dynamic>> savedSearches = [];
 
   List<Map<String, dynamic>> get products =>
-      ProductSearchService.instance.allProducts;
+      ProductSearchRepository.instance.allProducts;
 
   List<Map<String, dynamic>> get _visibleProducts {
-    final keywordFiltered = ProductSearchService.instance
+    final keywordFiltered = ProductSearchRepository.instance
         .searchByKeyword(products, _submittedQuery);
 
     return keywordFiltered.where((product) {
@@ -185,7 +179,7 @@ class _SearchPageState extends State<SearchPage> {
         setState(() => _suggestions = const []);
         return;
       }
-      final results = ProductSearchService.instance.suggestions(trimmed);
+      final results = ProductSearchRepository.instance.suggestions(trimmed);
       if (!mounted) return;
       setState(() {
         _suggestions = results;
@@ -298,7 +292,7 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.only(right: 16.0),
             child: CircleAvatar(
                 radius: 16,
-                backgroundColor: AppColors.primaryGreen.withOpacity(0.1),
+                backgroundColor: AppColors.primaryGreen.withAlpha(25),
                 child: const Icon(Icons.person, color: AppColors.primaryGreen, size: 20)),
           ),
         ],
@@ -306,7 +300,6 @@ class _SearchPageState extends State<SearchPage> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            // SEARCH BAR
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -322,7 +315,7 @@ class _SearchPageState extends State<SearchPage> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
+                                  color: Colors.black.withAlpha(13),
                                   blurRadius: 5)
                             ]),
                         child: const Icon(Icons.arrow_back, size: 20),
@@ -337,7 +330,7 @@ class _SearchPageState extends State<SearchPage> {
                             borderRadius: BorderRadius.circular(30),
                             boxShadow: [
                               BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
+                                  color: Colors.black.withAlpha(13),
                                   blurRadius: 5)
                             ]),
                         child: TextField(
@@ -407,8 +400,6 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
             ),
-
-
             if (_showSuggestions && _searchController.text.trim().length >= 2)
               SliverToBoxAdapter(
                 child: Padding(
@@ -419,7 +410,7 @@ class _SearchPageState extends State<SearchPage> {
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: [
                         BoxShadow(
-                            color: Colors.black.withOpacity(0.06),
+                            color: Colors.black.withAlpha(15),
                             blurRadius: 8)
                       ],
                     ),
@@ -454,8 +445,6 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 ),
               ),
-
-
             if (appliedFilters.isNotEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -480,8 +469,6 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 ),
               ),
-
-
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -495,7 +482,7 @@ class _SearchPageState extends State<SearchPage> {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.primaryGreen,
                           backgroundColor: Colors.white,
-                          side: BorderSide(color: AppColors.primaryGreen.withOpacity(0.35)),
+                          side: BorderSide(color: AppColors.primaryGreen.withAlpha(90)),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -528,8 +515,6 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
             ),
-
-
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
@@ -546,8 +531,6 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
             ),
-
-
             if (recentSearches.isNotEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -594,8 +577,6 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 ),
               ),
-
-
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
@@ -615,8 +596,6 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
             ),
-
-
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -665,8 +644,6 @@ class _SearchPageState extends State<SearchPage> {
                 ),
               ),
             ),
-
-
             SliverPadding(
               padding: const EdgeInsets.all(16.0),
               sliver: visible.isEmpty
@@ -688,14 +665,12 @@ class _SearchPageState extends State<SearchPage> {
           ],
         ),
       ),
-
-
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withAlpha(13),
                 blurRadius: 10,
                 offset: const Offset(0, -5))
           ],
@@ -717,9 +692,8 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-
   Widget _emptyState(bool hasKeyword) {
-    final popular = ProductSearchService.instance.popularKeywords;
+    final popular = ProductSearchRepository.instance.popularKeywords;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 32),
@@ -730,7 +704,7 @@ class _SearchPageState extends State<SearchPage> {
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                  color: AppColors.primaryGreen.withOpacity(0.08), shape: BoxShape.circle),
+                  color: AppColors.primaryGreen.withAlpha(20), shape: BoxShape.circle),
               child: const Icon(Icons.search_off, size: 40, color: AppColors.primaryGreen),
             ),
             const SizedBox(height: 16),
@@ -758,7 +732,7 @@ class _SearchPageState extends State<SearchPage> {
                 onPressed: _clearFiltersOnly,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primaryGreen,
-                  side: BorderSide(color: AppColors.primaryGreen.withOpacity(0.4)),
+                  side: BorderSide(color: AppColors.primaryGreen.withAlpha(100)),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20)),
                 ),
@@ -959,7 +933,7 @@ class _SearchPageState extends State<SearchPage> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.6),
+                        color: Colors.black.withAlpha(150),
                         borderRadius: BorderRadius.circular(12)),
                     child: Text(p['tag'] as String,
                         style: const TextStyle(
@@ -1026,7 +1000,6 @@ class _SearchPageState extends State<SearchPage> {
       ),
     );
   }
-
 
   void _showFilterBottomSheet() {
     Set<String> tempSizes = Set.from(activeSizes);

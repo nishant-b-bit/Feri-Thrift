@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/colors.dart';
-import '../models/cart_item.dart';
+import '../model/cart_item.dart';
 
 class QrPaymentCard extends StatelessWidget {
   final PaymentMethod method;
@@ -62,8 +62,6 @@ class QrPaymentCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-
-          // QR Code Display Box
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -73,7 +71,6 @@ class QrPaymentCard extends StatelessWidget {
             ),
             child: Column(
               children: [
-                // Simulated QR Graphic
                 Container(
                   height: 160,
                   width: 160,
@@ -106,7 +103,7 @@ class QrPaymentCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(
+                const Text(
                   'Merchant: FERI THRIFT NEPAL',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,

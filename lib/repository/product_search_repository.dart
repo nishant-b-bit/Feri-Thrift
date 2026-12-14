@@ -1,8 +1,6 @@
-
-class ProductSearchService {
-  ProductSearchService._();
-  static final ProductSearchService instance = ProductSearchService._();
-
+class ProductSearchRepository {
+  ProductSearchRepository._();
+  static final ProductSearchRepository instance = ProductSearchRepository._();
 
   final List<Map<String, dynamic>> allProducts = [
     {'brand': 'Carhartt', 'name': '90s Detroit Canvas', 'price': 3850.0, 'old': '6,500', 'tag': 'Like New', 'loc': 'KTM', 'img': 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400', 'color': 0xFFE8DECC, 'size': 'L', 'category': 'Outerwear'},
@@ -12,7 +10,6 @@ class ProductSearchService {
     {'brand': 'Levi\'s', 'name': 'Straight Raw...', 'price': 2900.0, 'old': '5,800', 'tag': 'Excellent', 'loc': 'KTM', 'img': 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400', 'color': 0xFF4B5A75, 'size': 'M', 'category': 'Denim & Pants'},
     {'brand': 'Carhartt', 'name': 'Olive Utility...', 'price': 1850.0, 'old': '3,200', 'tag': 'Like New', 'loc': 'Lalitpur', 'img': 'https://images.unsplash.com/photo-1596755094514-f87e32f85e2c?w=400', 'color': 0xFF595E4C, 'size': 'L', 'category': 'Outerwear'},
   ];
-
 
   List<Map<String, dynamic>> searchByKeyword(
       List<Map<String, dynamic>> source,
@@ -38,7 +35,6 @@ class ProductSearchService {
       return words.every(haystack.contains);
     }).toList();
   }
-
 
   List<String> suggestions(String query, {int max = 6}) {
     final trimmed = query.trim().toLowerCase();
@@ -67,7 +63,6 @@ class ProductSearchService {
     return combined.length > max ? combined.sublist(0, max) : combined;
   }
 
-  /// Suggested keyword chips used by the empty state.
   final List<String> popularKeywords = const [
     'jacket',
     'sweater',

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
-import '../../services/cart_service.dart';
+import '../../viewmodel/cart_view_model.dart';
 import '../../widgets/cart_item_card.dart';
 import '../../widgets/delivery_option_selector.dart';
 import '../../widgets/order_summary_card.dart';
@@ -47,9 +47,9 @@ class CartPage extends StatelessWidget {
         ],
       ),
       body: ListenableBuilder(
-        listenable: CartService.instance,
+        listenable: CartViewModel.instance,
         builder: (context, child) {
-          final cart = CartService.instance;
+          final cart = CartViewModel.instance;
           final breakdown = cart.breakdown;
 
           if (cart.items.isEmpty) {
@@ -72,7 +72,6 @@ class CartPage extends StatelessWidget {
                   ],
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(
@@ -92,7 +91,6 @@ class CartPage extends StatelessWidget {
                   ),
                 ),
               ),
-
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(20),
@@ -106,7 +104,6 @@ class CartPage extends StatelessWidget {
                       const DeliveryOptionSelector(),
                       const SizedBox(height: 24),
                       OrderSummaryCard(breakdown: breakdown),
-
                       const SizedBox(height: 20),
                       Center(
                         child: Wrap(
@@ -132,9 +129,9 @@ class CartPage extends StatelessWidget {
         },
       ),
       bottomNavigationBar: ListenableBuilder(
-        listenable: CartService.instance,
+        listenable: CartViewModel.instance,
         builder: (context, child) {
-          final cart = CartService.instance;
+          final cart = CartViewModel.instance;
           final breakdown = cart.breakdown;
 
           if (cart.items.isEmpty) return const SizedBox.shrink();

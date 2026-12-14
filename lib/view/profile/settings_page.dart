@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
+import '../../widgets/logout_confirm_dialog.dart';
 import 'address_book_page.dart';
 import 'notification_settings_page.dart';
-import '../../widgets/logout_confirm_dialog.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -48,7 +48,6 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Profile Header Card
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
@@ -70,10 +69,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
             ),
-
             const SizedBox(height: 24),
-
-            // Settings List
             Container(
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
               child: Column(
@@ -108,10 +104,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
             ),
-
             const SizedBox(height: 30),
-
-            // Logout Button
             SizedBox(
               width: double.infinity,
               height: 55,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../constants/colors.dart';
-import '../models/cart_item.dart';
+import '../model/cart_item.dart';
 
 class OrderSummaryCard extends StatelessWidget {
   final PriceBreakdown breakdown;

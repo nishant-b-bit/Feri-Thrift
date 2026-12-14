@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import '../models/cart_item.dart';
 
-class CartService extends ChangeNotifier {
-  static final CartService instance = CartService._internal();
+import '../model/cart_item.dart';
 
-  CartService._internal() {
+class CartRepository extends ChangeNotifier {
+  static final CartRepository instance = CartRepository._internal();
+
+  CartRepository._internal() {
     _items.addAll([
       CartItem(
         id: '1',

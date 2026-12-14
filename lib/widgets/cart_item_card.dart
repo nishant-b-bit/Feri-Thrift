@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../constants/colors.dart';
-import '../models/cart_item.dart';
-import '../services/cart_service.dart';
+import '../model/cart_item.dart';
+import '../viewmodel/cart_view_model.dart';
 
 class CartItemCard extends StatelessWidget {
   final CartItem item;
@@ -66,7 +66,7 @@ class CartItemCard extends StatelessWidget {
                     InkWell(
                       onTap: onRemove ??
                           () {
-                            CartService.instance.removeItem(item.id);
+                            CartViewModel.instance.removeItem(item.id);
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text('Item removed')),
                             );

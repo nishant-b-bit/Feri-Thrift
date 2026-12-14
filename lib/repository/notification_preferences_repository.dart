@@ -39,9 +39,9 @@ enum NotificationCategory {
   }
 }
 
-class NotificationPreferencesService extends ChangeNotifier {
-  static final NotificationPreferencesService instance = NotificationPreferencesService._internal();
-  NotificationPreferencesService._internal();
+class NotificationPreferencesRepository extends ChangeNotifier {
+  static final NotificationPreferencesRepository instance = NotificationPreferencesRepository._internal();
+  NotificationPreferencesRepository._internal();
 
   final Map<NotificationCategory, bool> _prefs = {
     for (var c in NotificationCategory.values) c: true,
@@ -80,7 +80,7 @@ class NotificationPreferencesService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('notif_${c.name}', value);
     } catch (e) {
-      _prefs[c] = previous ?? true; // Rollback
+      _prefs[c] = previous ?? true;
       notifyListeners();
       rethrow;
     }

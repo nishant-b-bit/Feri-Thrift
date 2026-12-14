@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../constants/colors.dart';
-import '../models/cart_item.dart';
-import '../services/cart_service.dart';
+import '../model/cart_item.dart';
+import '../viewmodel/cart_view_model.dart';
 
 class DeliveryOptionSelector extends StatelessWidget {
   const DeliveryOptionSelector({super.key});
@@ -9,9 +10,9 @@ class DeliveryOptionSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: CartService.instance,
+      listenable: CartViewModel.instance,
       builder: (context, child) {
-        final cart = CartService.instance;
+        final cart = CartViewModel.instance;
         final current = cart.deliveryOption;
 
         return Column(

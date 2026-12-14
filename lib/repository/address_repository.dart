@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
-import '../models/address.dart';
 
-class AddressService extends ChangeNotifier {
-  static final AddressService instance = AddressService._internal();
+import '../model/address.dart';
 
-  AddressService._internal() {
+class AddressRepository extends ChangeNotifier {
+  static final AddressRepository instance = AddressRepository._internal();
+
+  AddressRepository._internal() {
     _addresses.addAll([
       const Address(
         id: '1',

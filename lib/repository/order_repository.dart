@@ -1,21 +1,22 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import '../models/order.dart';
-import '../models/cart_item.dart';
-import '../models/address.dart';
-import 'cart_service.dart';
 
-class OrderService extends ChangeNotifier {
-  static final OrderService instance = OrderService._internal();
-  OrderService._internal();
+import '../model/address.dart';
+import '../model/cart_item.dart';
+import '../model/order.dart';
+import 'cart_repository.dart';
+
+class OrderRepository extends ChangeNotifier {
+  static final OrderRepository instance = OrderRepository._internal();
+  OrderRepository._internal();
 
   final List<Order> _orders = [];
   List<Order> get orders => List.unmodifiable(_orders);
 
   Order createOrder(PaymentMethod method, Address? address) {
     final isCod = method == PaymentMethod.cashOnDelivery;
-    final isPickup = CartService.instance.deliveryOption == DeliveryOption.pickup;
-    final cart = CartService.instance;
+    final isPickup = CartRepository.instance.deliveryOption == DeliveryOption.pickup;
+    final cart = CartRepository.instance;
 
     final order = Order(
       id: 'FT-${Random().nextInt(900000) + 100000}',
@@ -36,7 +37,6 @@ class OrderService extends ChangeNotifier {
     return order;
   }
 
-
   void anonymiseUserOrders() {
     for (int i = 0; i < _orders.length; i++) {
       final o = _orders[i];
@@ -51,7 +51,7 @@ class OrderService extends ChangeNotifier {
         createdAt: o.createdAt,
         collectOnDelivery: o.collectOnDelivery,
         amountToCollect: o.amountToCollect,
-        deliveryAddress: null, // Remove address for privacy
+        deliveryAddress: null,
       );
     }
     notifyListeners();

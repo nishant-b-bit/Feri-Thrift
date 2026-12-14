@@ -150,7 +150,6 @@ class _AdminUserDetailsScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // USER PROFILE
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),

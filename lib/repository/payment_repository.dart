@@ -1,4 +1,4 @@
-import '../models/cart_item.dart';
+import '../model/cart_item.dart';
 
 class PaymentResult {
   final bool success;
@@ -6,9 +6,9 @@ class PaymentResult {
   PaymentResult({required this.success, this.errorMessage});
 }
 
-class PaymentService {
-  static final PaymentService instance = PaymentService._internal();
-  PaymentService._internal();
+class PaymentRepository {
+  static final PaymentRepository instance = PaymentRepository._internal();
+  PaymentRepository._internal();
 
   static bool forceFailure = false;
 

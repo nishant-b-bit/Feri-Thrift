@@ -30,7 +30,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-
   void sendReset() {
     if (isEmail) {
       final email = emailController.text.trim();
@@ -78,13 +77,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Column(
             children: [
               const SizedBox(height: 12),
-
-              // FERI THRIFT LOGO
               const AppLogoHeader(),
-
               const SizedBox(height: 22),
-
-              // HEADING
               const Text(
                 'Reset Password',
                 textAlign: TextAlign.center,
@@ -94,10 +88,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   color: AppColors.textDark,
                 ),
               ),
-
               const SizedBox(height: 10),
-
-              // DESCRIPTION
               const Text(
                 'Enter your registered email address\n'
                 'or phone number to receive a reset link/code.',
@@ -108,10 +99,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   height: 1.5,
                 ),
               ),
-
               const SizedBox(height: 25),
-
-
               Container(
                 height: 52,
                 padding: const EdgeInsets.all(3),
@@ -127,10 +115,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 28),
-
-
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 switchInCurve: Curves.easeOut,
@@ -147,24 +132,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 },
                 child: isEmail ? _emailInput() : _phoneInput(),
               ),
-
               const SizedBox(height: 30),
-
-
               CustomButton(
                 text: isEmail ? 'Send Reset Link' : 'Send Reset Code',
                 onPressed: sendReset,
                 icon: Icons.arrow_forward,
               ),
-
               const SizedBox(height: 35),
-
               SecurityInfoCard(
                 text: isEmail
                     ? 'ⓘ  You’ll receive a reset link in your email\nshortly.'
                     : 'ⓘ  You’ll receive a verification code on your\nphone shortly.',
               ),
-
               const SizedBox(height: 25),
             ],
           ),
@@ -172,7 +151,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
     );
   }
-
 
   Widget _tab(String title, IconData icon, bool email) {
     final selected = isEmail == email;
@@ -223,7 +201,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-
   Widget _emailInput() {
     return CustomTextField(
       fieldKey: const ValueKey('email'),
@@ -233,7 +210,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       keyboardType: TextInputType.emailAddress,
     );
   }
-
 
   Widget _phoneInput() {
     return Container(
@@ -245,7 +221,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         borderRadius: BorderRadius.circular(40),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha(13),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),

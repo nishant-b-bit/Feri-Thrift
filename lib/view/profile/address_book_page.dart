@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../constants/colors.dart';
-import '../../models/address.dart';
-import '../../services/address_service.dart';
+import '../../model/address.dart';
+import '../../viewmodel/address_view_model.dart';
 import '../../widgets/custom_button.dart';
 
 class AddressBookPage extends StatelessWidget {
@@ -20,9 +20,9 @@ class AddressBookPage extends StatelessWidget {
         title: const Text('My Addresses', style: TextStyle(fontWeight: FontWeight.bold)),
       ),
       body: ListenableBuilder(
-        listenable: AddressService.instance,
+        listenable: AddressViewModel.instance,
         builder: (context, child) {
-          final addresses = AddressService.instance.addresses;
+          final addresses = AddressViewModel.instance.addresses;
 
           if (addresses.isEmpty) {
             return Center(
@@ -47,7 +47,7 @@ class AddressBookPage extends StatelessWidget {
               return _AddressCard(
                 address: address,
                 onTap: selectMode ? () => Navigator.pop(context, address) : null,
-                onSetDefault: () => AddressService.instance.setDefault(address.id),
+                onSetDefault: () => AddressViewModel.instance.setDefault(address.id),
                 onEdit: () => _showAddressSheet(context, existing: address),
                 onDelete: () => _confirmDelete(context, address),
               );
@@ -89,7 +89,7 @@ class AddressBookPage extends StatelessWidget {
     );
 
     if (result == true) {
-      AddressService.instance.delete(address.id);
+      AddressViewModel.instance.delete(address.id);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Address deleted')));
       }
@@ -141,7 +141,7 @@ class _AddressCard extends StatelessWidget {
                 if (address.isDefault)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: AppColors.primaryGreen.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(color: AppColors.primaryGreen.withAlpha(25), borderRadius: BorderRadius.circular(8)),
                     child: const Text('Default', style: TextStyle(color: AppColors.primaryGreen, fontSize: 10, fontWeight: FontWeight.bold)),
                   ),
               ],
@@ -223,11 +223,11 @@ class _AddressFormSheetState extends State<_AddressFormSheet> {
 
   void _save() {
     if (_formKey.currentState!.validate()) {
-      final service = AddressService.instance;
+      final vm = AddressViewModel.instance;
       final isEdit = widget.existing != null;
 
       final newAddress = Address(
-        id: isEdit ? widget.existing!.id : service.newId(),
+        id: isEdit ? widget.existing!.id : vm.newId(),
         fullName: _nameController.text.trim(),
         phone: _phoneController.text.trim(),
         city: _selectedCity,
@@ -237,9 +237,9 @@ class _AddressFormSheetState extends State<_AddressFormSheet> {
       );
 
       if (isEdit) {
-        service.update(newAddress);
+        vm.update(newAddress);
       } else {
-        service.add(newAddress);
+        vm.add(newAddress);
       }
 
       Navigator.pop(context);

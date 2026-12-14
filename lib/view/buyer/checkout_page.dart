@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
-import '../../models/cart_item.dart';
-import '../../services/cart_service.dart';
+import '../../model/cart_item.dart';
+import '../../viewmodel/cart_view_model.dart';
 import '../../widgets/agent_payment_card.dart';
 import '../../widgets/card_payment_card.dart';
 import '../../widgets/custom_button.dart';
@@ -40,9 +40,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
         ),
       ),
       body: ListenableBuilder(
-        listenable: CartService.instance,
+        listenable: CartViewModel.instance,
         builder: (context, child) {
-          final cart = CartService.instance;
+          final cart = CartViewModel.instance;
           final breakdown = cart.breakdown;
 
           if (cart.items.isEmpty) {
@@ -59,7 +59,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Delivery Option Section
                 const Text(
                   'Delivery Option',
                   style: TextStyle(
@@ -70,10 +69,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 ),
                 const SizedBox(height: 12),
                 const DeliveryOptionSelector(),
-
                 const SizedBox(height: 24),
-
-                // Payment Method Section
                 const Text(
                   'Payment Method',
                   style: TextStyle(
@@ -122,31 +118,21 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     }).toList(),
                   ),
                 ),
-
-                // Dynamic Payment Cards Based on Selection
                 if (_selectedPayment == PaymentMethod.card)
                   const CardPaymentCard(),
-
                 if (_selectedPayment == PaymentMethod.esewa ||
                     _selectedPayment == PaymentMethod.khalti)
                   QrPaymentCard(
                     method: _selectedPayment,
                     amount: breakdown.total,
                   ),
-
                 if (_selectedPayment == PaymentMethod.agent)
                   AgentPaymentCard(
                     amount: breakdown.total,
                   ),
-
                 const SizedBox(height: 24),
-
-                // Order Summary Card
                 OrderSummaryCard(breakdown: breakdown),
-
                 const SizedBox(height: 30),
-
-                // Place Order Button
                 CustomButton(
                   text: 'Place Order',
                   onPressed: () {

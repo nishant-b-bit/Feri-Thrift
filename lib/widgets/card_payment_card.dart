@@ -60,8 +60,6 @@ class _CardPaymentCardState extends State<CardPaymentCard> {
             ],
           ),
           const SizedBox(height: 16),
-
-          // Card Number
           _inputField(
             controller: _cardNumberController,
             label: 'Card Number',
@@ -73,10 +71,7 @@ class _CardPaymentCardState extends State<CardPaymentCard> {
               LengthLimitingTextInputFormatter(16),
             ],
           ),
-
           const SizedBox(height: 14),
-
-          // Expiry & CVV Row
           Row(
             children: [
               Expanded(
@@ -108,19 +103,14 @@ class _CardPaymentCardState extends State<CardPaymentCard> {
               ),
             ],
           ),
-
           const SizedBox(height: 14),
-
-          // Cardholder Name
           _inputField(
             controller: _holderNameController,
             label: 'Cardholder Name',
             hint: 'Name as on card',
             icon: Icons.person_outline,
           ),
-
           const SizedBox(height: 16),
-
           const Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

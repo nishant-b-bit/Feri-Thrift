@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
-import '../../services/notification_preferences_service.dart';
-import '../../services/notification_service.dart';
+import '../../repository/notification_preferences_repository.dart';
+import '../../viewmodel/notification_view_model.dart';
 import '../../widgets/notification_permission_banner.dart';
 
 class NotificationSettingsPage extends StatefulWidget {
@@ -14,10 +14,9 @@ class NotificationSettingsPage extends StatefulWidget {
 }
 
 class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
-
   Future<void> _toggle(NotificationCategory category, bool value) async {
     try {
-      await NotificationPreferencesService.instance.setEnabled(category, value);
+      await NotificationViewModel.instance.setEnabled(category, value);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -43,25 +42,21 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
         title: const Text('Notification settings', style: TextStyle(fontWeight: FontWeight.bold)),
       ),
       body: ListenableBuilder(
-        listenable: NotificationPreferencesService.instance,
+        listenable: NotificationViewModel.instance,
         builder: (context, child) {
-          final service = NotificationPreferencesService.instance;
+          final vm = NotificationViewModel.instance;
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // PERMISSION BANNER
                 const NotificationPermissionBanner(),
-
                 Text(
                   'Choose which notifications you want to receive.',
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
-
-                // Controllable Section
                 const Text('Notifications you can control', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 8),
                 Container(
@@ -69,24 +64,21 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                   child: Column(
                     children: [
                       for (int i = 0; i < controllableCategories.length; i++) ...[
-                        _buildCategoryTile(controllableCategories[i], service, isLocked: false),
+                        _buildCategoryTile(controllableCategories[i], vm, isLocked: false),
                         if (i < controllableCategories.length - 1)
                           Divider(height: 1, color: Colors.grey.shade100, indent: 60),
                       ]
                     ],
                   ),
                 ),
-
                 const SizedBox(height: 24),
-
-                // Always On Section
                 const Text('Always on', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 8),
                 Container(
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
                   child: Column(
                     children: [
-                      _buildCategoryTile(NotificationCategory.security, service, isLocked: true),
+                      _buildCategoryTile(NotificationCategory.security, vm, isLocked: true),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(60, 0, 20, 16),
                         child: Text(
@@ -97,8 +89,6 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                     ],
                   ),
                 ),
-
-                // DEBUG SECTION
                 if (kDebugMode) ...[
                   const SizedBox(height: 40),
                   const Divider(),
@@ -111,19 +101,19 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                     children: [
                       ActionChip(
                         label: const Text('New message'),
-                        onPressed: () => NotificationService.instance.onRemoteMessage({
+                        onPressed: () => NotificationViewModel.instance.simulateNotification({
                           'type': 'chat', 'id': '101', 'title': 'Aarav sent you a message', 'body': 'Is the jacket still available?'
                         }),
                       ),
                       ActionChip(
                         label: const Text('New offer'),
-                        onPressed: () => NotificationService.instance.onRemoteMessage({
+                        onPressed: () => NotificationViewModel.instance.simulateNotification({
                           'type': 'offer', 'id': '55', 'title': 'New Offer', 'body': 'Maya offered NPR 3,000 for your item.'
                         }),
                       ),
                       ActionChip(
                         label: const Text('Order shipped'),
-                        onPressed: () => NotificationService.instance.onRemoteMessage({
+                        onPressed: () => NotificationViewModel.instance.simulateNotification({
                           'type': 'order', 'id': 'FT-123456', 'title': 'Order Shipped', 'body': 'Your order FT-123456 is on the way.'
                         }),
                       ),
@@ -138,7 +128,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     );
   }
 
-  Widget _buildCategoryTile(NotificationCategory category, NotificationPreferencesService service, {required bool isLocked}) {
+  Widget _buildCategoryTile(NotificationCategory category, NotificationViewModel vm, {required bool isLocked}) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       leading: Icon(category.icon, color: AppColors.primaryGreen),
@@ -148,7 +138,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
         child: Text(category.description, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
       ),
       trailing: Switch(
-        value: isLocked ? true : service.isEnabled(category),
+        value: isLocked ? true : vm.isEnabled(category),
         activeTrackColor: AppColors.primaryGreen,
         onChanged: isLocked ? null : (val) => _toggle(category, val),
       ),

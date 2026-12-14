@@ -64,15 +64,12 @@ class _PlaceholderDestination extends StatelessWidget {
     switch (payload.target) {
       case NotificationTarget.chat:
         title = "Opening chat #${payload.id}";
-        // TODO: replace with ChatPage(id)
         break;
       case NotificationTarget.offer:
         title = "Opening offer #${payload.id}";
-        // TODO: replace with OfferPage(id)
         break;
       case NotificationTarget.order:
         title = "Opening order tracking #${payload.id}";
-        // TODO: replace with OrderTrackingPage(id)
         break;
     }
 
