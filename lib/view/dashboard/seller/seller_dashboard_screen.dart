@@ -3,14 +3,14 @@ import 'package:feri_thrift/constants/colors.dart';
 import 'package:feri_thrift/widgets/app_card.dart';
 import 'package:feri_thrift/widgets/status_chip.dart';
 import 'package:feri_thrift/widgets/section_header.dart';
-import 'Listing/create_listing_screen.dart';
-import 'Listing/my_listing_screen.dart';
-import 'Order/seller_orders_screen.dart';
-import 'Order/sale_notification_screen.dart';
-import 'Earnings/earnings_screen.dart';
-import 'Analytics/seller_analytics_screen.dart';
-import 'Settings/shipping_settings_screen.dart';
-import 'Settings/smart_price_screen.dart';
+import 'listing/create_listing_screen.dart';
+import 'listing/my_listing_screen.dart';
+import 'order/seller_orders_screen.dart';
+import 'order/sale_notification_screen.dart';
+import 'earnings/earnings_screen.dart';
+import 'analytics/seller_analytics_screen.dart';
+import 'settings/shipping_settings_screen.dart';
+import 'settings/smart_price_screen.dart';
 
 class SellerDashboardScreen extends StatefulWidget {
   const SellerDashboardScreen({super.key});
@@ -85,7 +85,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -110,7 +110,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.accent.withOpacity(0.3),
+                          color: AppColors.accent.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
@@ -406,7 +406,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppColors.chip.withOpacity(0.4),
+              color: AppColors.chip.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: AppColors.primary, size: 20),
@@ -461,7 +461,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.chip.withOpacity(0.5),
+              color: AppColors.chip.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(Icons.shopping_bag_outlined, color: AppColors.primary),
@@ -512,7 +512,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                     ),
                     StatusChip(
                       label: status,
-                      backgroundColor: statusColor.withOpacity(0.15),
+                      backgroundColor: statusColor.withValues(alpha: 0.15),
                       textColor: statusColor,
                       fontSize: 10,
                     ),

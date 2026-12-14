@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:feri_thrift/view/Dashboard/seller/seller_dashboard_screen.dart';
+import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
