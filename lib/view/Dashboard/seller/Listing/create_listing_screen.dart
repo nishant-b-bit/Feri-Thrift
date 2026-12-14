@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/widgets/app_button.dart';
+import 'package:feri_thrift/widgets/app_card.dart';
+import 'package:feri_thrift/widgets/app_text_field.dart';
+import 'package:feri_thrift/widgets/section_header.dart';
 
 class CreateListingScreen extends StatefulWidget {
   const CreateListingScreen({super.key});
@@ -82,16 +86,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Photo Uploader Section
-              const Text(
-                'PHOTOS (UP TO 6)',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
-                  color: AppColors.accent,
-                ),
-              ),
+              const SectionHeader(title: 'PHOTOS (UP TO 6)'),
               const SizedBox(height: 8),
               SizedBox(
                 height: 100,
@@ -111,11 +106,10 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
               const SizedBox(height: 24),
 
-              // Basic Info Section
-              _buildSectionHeader('ITEM DETAILS'),
+              const SectionHeader(title: 'ITEM DETAILS'),
               const SizedBox(height: 12),
 
-              _buildInputField(
+              AppTextField(
                 controller: _titleController,
                 label: 'Title',
                 hint: 'e.g. 90s Vintage Corduroy Oversized Jacket',
@@ -126,7 +120,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: _buildDropdownField(
+                    child: AppDropdownField(
                       label: 'Category',
                       value: _selectedCategory,
                       items: _categories,
@@ -135,7 +129,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: _buildInputField(
+                    child: AppTextField(
                       controller: _brandController,
                       label: 'Brand',
                       hint: 'e.g. Thrift / Levi\'s',
@@ -149,7 +143,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: _buildDropdownField(
+                    child: AppDropdownField(
                       label: 'Condition',
                       value: _selectedCondition,
                       items: _conditions,
@@ -158,7 +152,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: _buildDropdownField(
+                    child: AppDropdownField(
                       label: 'Size',
                       value: _selectedSize,
                       items: _sizes,
@@ -170,7 +164,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
               const SizedBox(height: 12),
 
-              _buildInputField(
+              AppTextField(
                 controller: _descriptionController,
                 label: 'Description',
                 hint: 'Describe fabric, condition, measurements, and style details...',
@@ -179,11 +173,10 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
               const SizedBox(height: 24),
 
-              // Pricing Section
-              _buildSectionHeader('PRICING & OFFERS'),
+              const SectionHeader(title: 'PRICING & OFFERS'),
               const SizedBox(height: 12),
 
-              _buildInputField(
+              AppTextField(
                 controller: _priceController,
                 label: 'Listing Price (\$)',
                 hint: '0.00',
@@ -194,17 +187,12 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
               const SizedBox(height: 12),
 
-              Container(
+              AppCard(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.chip),
-                ),
                 child: Column(
                   children: [
                     SwitchListTile(
-                      activeColor: AppColors.primary,
+                      activeThumbColor: AppColors.primary,
                       contentPadding: EdgeInsets.zero,
                       title: const Row(
                         children: [
@@ -225,7 +213,7 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
                     ),
                     const Divider(),
                     SwitchListTile(
-                      activeColor: AppColors.primary,
+                      activeThumbColor: AppColors.primary,
                       contentPadding: EdgeInsets.zero,
                       title: const Text(
                         'Accept Buyer Offers',
@@ -244,54 +232,24 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
 
               const SizedBox(height: 32),
 
-              // Action Buttons
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Listing published successfully!'),
-                          backgroundColor: AppColors.primary,
-                        ),
-                      );
-                      Navigator.pop(context);
-                    }
-                  },
-                  child: const Text(
-                    'Publish Listing',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+              AppPrimaryButton(
+                label: 'Publish Listing',
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Listing published successfully!'),
+                        backgroundColor: AppColors.primary,
+                      ),
+                    );
+                    Navigator.pop(context);
+                  }
+                },
               ),
               const SizedBox(height: 24),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildSectionHeader(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 1.2,
-        color: AppColors.accent,
       ),
     );
   }
@@ -330,84 +288,6 @@ class _CreateListingScreenState extends State<CreateListingScreen> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildInputField({
-    required TextEditingController controller,
-    required String label,
-    required String hint,
-    int maxLines = 1,
-    TextInputType keyboardType = TextInputType.text,
-    IconData? prefixIcon,
-    String? Function(String?)? validator,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 6),
-        TextFormField(
-          controller: controller,
-          maxLines: maxLines,
-          keyboardType: keyboardType,
-          validator: validator,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(color: AppColors.muted, fontSize: 13),
-            prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: AppColors.primary) : null,
-            filled: true,
-            fillColor: AppColors.field,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDropdownField({
-    required String label,
-    required String value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: AppColors.field,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: value,
-              isExpanded: true,
-              icon: const Icon(Icons.arrow_drop_down, color: AppColors.primary),
-              items: items.map((String item) {
-                return DropdownMenuItem<String>(
-                  value: item,
-                  child: Text(item, style: const TextStyle(fontSize: 13)),
-                );
-              }).toList(),
-              onChanged: onChanged,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

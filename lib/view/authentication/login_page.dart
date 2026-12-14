@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-class AppColors {
-  static const background = Color(0xFFF0E6D6); // cream
-  static const primary = Color(0xFF234E3C); // deep green
-  static const field = Color(0xFFE3D3B8); // light tan (input fields)
-  static const muted = Color(0xFF6B6354); // warm grey-brown text
-  static const chip = Color(0xFFD9C4A5); // tan
-  static const accent = Color(0xFFB76E4B); // terracotta
-  static const card = Color(0xFFFAF5EB); // soft white-cream
-}
-// >>> COMMIT 01: chore: add imports and AppColors theme palette
+import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/constants/app_image.dart';
+import 'package:feri_thrift/widgets/app_button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,11 +23,9 @@ class _LoginScreenState extends State<LoginScreen> {
     _emailController.dispose();
     super.dispose();
   }
-  // >>> COMMIT 02: feat: create LoginScreen widget with state and controllers
 
   void _sendOtp() {
     if (!_formKey.currentState!.validate()) return;
-    // TODO: call your OTP API here
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -46,7 +36,6 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-  // >>> COMMIT 03: feat: add _sendOtp with form validation and snackbar
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +50,6 @@ class _LoginScreenState extends State<LoginScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.primary),
           onPressed: () => Navigator.maybePop(context),
         ),
-        // Title removed: the logo already contains "FERI THRIFT"
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -137,9 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       TextButton(
-                        onPressed: () {
-                          // TODO: navigate to password login
-                        },
+                        onPressed: () {},
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
                           minimumSize: const Size(0, 0),
@@ -158,11 +144,21 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
                 const SizedBox(height: 24),
-                _buildPrimaryButton(),
+                AppPrimaryButton(
+                  label: _useMobile ? 'Send OTP Code' : 'Send Login Code',
+                  icon: Icons.login,
+                  onPressed: _sendOtp,
+                  height: 52,
+                ),
                 const SizedBox(height: 24),
                 _buildDivider(),
                 const SizedBox(height: 18),
-                _buildGoogleButton(),
+                AppOutlinedButton(
+                  label: 'Continue with Google',
+                  icon: Icons.g_mobiledata,
+                  onPressed: () {},
+                  height: 48,
+                ),
                 const SizedBox(height: 16),
               ],
             ),
@@ -172,18 +168,14 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  // ---------- Widgets ----------
-
   Widget _buildLogo() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: Image.asset(
-        'assets/images/logo.png',
+        AppImage.logo,
         width: 220,
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) {
-          // Shows the real reason in your console if the asset fails to load
-          debugPrint('LOGO ERROR: $error');
           return const Icon(
             Icons.checkroom,
             size: 60,
@@ -316,35 +308,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildPrimaryButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: 52,
-      child: ElevatedButton(
-        onPressed: _sendOtp,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              _useMobile ? 'Send OTP Code' : 'Send Login Code',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(width: 8),
-            const Icon(Icons.login, size: 18),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildDivider() {
     return Row(
       children: const [
@@ -362,46 +325,6 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         Expanded(child: Divider(color: AppColors.chip)),
       ],
-    );
-  }
-
-  Widget _buildGoogleButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: 48,
-      child: OutlinedButton(
-        onPressed: () {
-          // TODO: Google sign-in (google_sign_in package)
-        },
-        style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.card,
-          side: const BorderSide(color: AppColors.chip),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            Text(
-              'G',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF4285F4),
-              ),
-            ),
-            SizedBox(width: 8),
-            Text(
-              'Google',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
