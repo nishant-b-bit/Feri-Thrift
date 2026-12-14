@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../../../widgets/feri_widgets.dart';
 
 class AdminReportsScreen extends StatefulWidget {
   const AdminReportsScreen({super.key});
@@ -10,9 +11,9 @@ class AdminReportsScreen extends StatefulWidget {
 }
 
 class _AdminReportsScreenState extends State<AdminReportsScreen> {
-  static const primary = Color(0xFF073D2E);
-  static const background = Color(0xFFFAFAF3);
-  static const cardColor = Color(0xFFF2F3EA);
+  static const primary = FeriColors.primary;
+  static const background = FeriColors.background;
+  static const cardColor = FeriColors.cardColor;
 
   String selectedFilter = 'All';
 
@@ -226,7 +227,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        _statusBadge(status),
+                        FeriStatusBadge(status: status),
                       ],
                     ),
 
@@ -326,28 +327,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
     );
   }
 
-  Widget _statusBadge(String status) {
-    final color = statusColor(status);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.10),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          color: color,
-          fontSize: 11,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
 
   Widget _statCard(
       String title,
@@ -421,7 +401,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              _statusBadge(report['status']),
+              FeriStatusBadge(status: report['status']),
             ],
           ),
 

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../../../widgets/feri_widgets.dart';
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key});
@@ -9,9 +10,9 @@ class ReportScreen extends StatefulWidget {
 }
 
 class _ReportScreenState extends State<ReportScreen> {
-  static const primary = Color(0xFF073D2E);
-  static const background = Color(0xFFFAFAF3);
-  static const cardColor = Color(0xFFF2F3EA);
+  static const primary = FeriColors.primary;
+  static const background = FeriColors.background;
+  static const cardColor = FeriColors.cardColor;
 
   final _formKey = GlobalKey<FormState>();
 
@@ -228,7 +229,7 @@ class _ReportScreenState extends State<ReportScreen> {
             const SizedBox(height: 10),
 
             DropdownButtonFormField<String>(
-              value: _selectedReason,
+              initialValue: _selectedReason,
               isExpanded: true,
               decoration: InputDecoration(
                 hintText: 'Select a reason',

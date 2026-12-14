@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../../widgets/feri_widgets.dart';
 
-const Color _darkGreen = Color(0xFF063D2D);
-const Color _background = Color(0xFFF8F9F2);
-const Color _border = Color(0xFFECEDE6);
+const Color _darkGreen = FeriColors.primary;
+const Color _background = FeriColors.background;
+const Color _border = FeriColors.cardColor;
 
 class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({super.key});

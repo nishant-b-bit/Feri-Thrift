@@ -4,11 +4,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'package:feri_thrift/constants/colors.dart';
 import 'chat_media_service.dart';
 
-const Color _chatGreen = Color(0xFF063D2D);
-const Color _chatBackground = Color(0xFFF8F9F2);
-const Color _chatBorder = Color(0xFFECEDE6);
+const Color _chatGreen = AppColors.primary;
+const Color _chatBackground = AppColors.background;
+const Color _chatBorder = AppColors.cardColor;
 
 class InAppChatScreen extends StatefulWidget {
   const InAppChatScreen({super.key});
@@ -477,9 +478,6 @@ class _ChatConversationScreenState
     });
   }
 
-  // --------------------------------------------------
-  // SHOW ATTACHMENT OPTIONS
-  // --------------------------------------------------
 
   void _showAttachmentOptions() {
     showModalBottomSheet(
@@ -546,9 +544,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // ATTACHMENT OPTION DESIGN
-  // --------------------------------------------------
 
   Widget _attachmentOption({
     required IconData icon,
@@ -591,9 +586,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // PICK IMAGE FROM GALLERY OR CAMERA
-  // --------------------------------------------------
 
   Future<void> _pickImage(bool fromCamera) async {
     try {
@@ -615,9 +607,6 @@ class _ChatConversationScreenState
     }
   }
 
-  // --------------------------------------------------
-  // IMAGE PREVIEW BEFORE SENDING
-  // --------------------------------------------------
 
   void _showImagePreview(XFile image) {
     showDialog(
@@ -691,9 +680,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // SEND IMAGE MESSAGE
-  // --------------------------------------------------
 
   void _sendImageMessage(XFile image) {
     setState(() {
@@ -709,9 +695,6 @@ class _ChatConversationScreenState
     _scrollToBottom();
   }
 
-  // --------------------------------------------------
-  // CHAT SCREEN UI
-  // --------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -810,9 +793,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // PRODUCT PREVIEW
-  // --------------------------------------------------
 
   Widget _productPreview(Map<String, dynamic> chat) {
     return Container(
@@ -889,10 +869,6 @@ class _ChatConversationScreenState
       ),
     );
   }
-
-  // --------------------------------------------------
-  // MESSAGE BUBBLE (TEXT + IMAGE)
-  // --------------------------------------------------
 
   Widget _messageBubble(Map<String, dynamic> message) {
     final bool mine = message['mine'] == true;
@@ -976,9 +952,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // MESSAGE INPUT
-  // --------------------------------------------------
 
   Widget _messageInput() {
     return Container(
@@ -1049,9 +1022,6 @@ class _ChatConversationScreenState
     );
   }
 
-  // --------------------------------------------------
-  // CHAT INFORMATION
-  // --------------------------------------------------
 
   void _showChatInfo(
       BuildContext context,
@@ -1114,9 +1084,6 @@ class _ChatConversationScreenState
   }
 }
 
-// --------------------------------------------------
-// REUSABLE AVATAR
-// --------------------------------------------------
 
 Widget _avatar(
     String initials, {

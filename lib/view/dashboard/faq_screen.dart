@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../../widgets/feri_widgets.dart';
 
 class FAQScreen extends StatefulWidget {
   const FAQScreen({super.key});
@@ -9,9 +10,9 @@ class FAQScreen extends StatefulWidget {
 }
 
 class _FAQScreenState extends State<FAQScreen> {
-  static const primary = Color(0xFF073D2E);
-  static const background = Color(0xFFFAFAF3);
-  static const cardColor = Color(0xFFF2F3EA);
+  static const primary = FeriColors.primary;
+  static const background = FeriColors.background;
+  static const cardColor = FeriColors.cardColor;
 
   final TextEditingController _searchController =
   TextEditingController();

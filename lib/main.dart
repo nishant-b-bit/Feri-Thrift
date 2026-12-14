@@ -1,9 +1,5 @@
 
-import 'package:feri_thrift/view/Dashboard/admin/admin_dashbaord_screen.dart';
-import 'package:feri_thrift/view/Dashboard/buyer/in_app_chat_screen.dart';
-import 'package:feri_thrift/view/dashboard/admin/admin_reports_screen.dart';
-import 'package:feri_thrift/view/dashboard/buyer/report_screen.dart';
-import 'package:feri_thrift/view/dashboard/faq_screen.dart';
+import 'package:feri_thrift/view/dashboard/admin/admin_dashbaord_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
@@ -40,7 +36,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: FAQScreen(),
+      home: AdminDashboardScreen(),
     );
   }
 }

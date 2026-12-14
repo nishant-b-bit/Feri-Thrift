@@ -1,6 +1,13 @@
 
 import 'package:flutter/material.dart';
+
+import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/widgets/feri_widgets.dart';
 import 'admin_privacy_screen.dart';
+import 'catalog_management_screen.dart';
+import 'admin_action_logs_screen.dart';
+import 'commission_settings_screen.dart';
+import 'admin_reports_screen.dart';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -10,16 +17,13 @@ class AdminDashboardScreen extends StatefulWidget {
       _AdminDashboardScreenState();
 }
 
-class _AdminDashboardScreenState
-    extends State<AdminDashboardScreen> {
-
+class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   int selectedIndex = 0;
 
-  final Color primary = const Color(0xFF073D2E);
-  final Color background = const Color(0xFFFAFAF3);
-  final Color cardColor = const Color(0xFFF2F3EA);
+  final Color primary = AppColors.primary;
+  final Color background = AppColors.background;
+  final Color cardColor = AppColors.cardColor;
 
-  // Temporary sample verification requests.
 
   final List<Map<String, String>> requests = [
     {
@@ -75,6 +79,7 @@ class _AdminDashboardScreenState
     },
   ];
 
+
   Widget header(String title) {
     return Padding(
       padding: const EdgeInsets.all(20),
@@ -101,6 +106,7 @@ class _AdminDashboardScreenState
       ),
     );
   }
+
 
   Widget statCard(String value, String label, IconData icon) {
     return Expanded(
@@ -134,6 +140,7 @@ class _AdminDashboardScreenState
     );
   }
 
+
   Widget actionTile(
       IconData icon,
       String title,
@@ -159,8 +166,6 @@ class _AdminDashboardScreenState
     );
   }
 
-  // ADMIN OVERVIEW
-
   Widget overviewPage() {
     final pendingCount =
         requests.where((r) => r["status"] == "Pending").length;
@@ -170,55 +175,85 @@ class _AdminDashboardScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: cardColor,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Row(
+            child: Row(
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 32,
-                  backgroundColor: Color(0xFFE5E8DE),
+                  backgroundColor: Color(0xFFD8EEDF),
                   child: Icon(
                     Icons.admin_panel_settings_outlined,
                     size: 35,
                     color: Color(0xFF073D2E),
                   ),
                 ),
-                SizedBox(width: 13),
+                const SizedBox(width: 13),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        "Feri Administrator",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      Row(
+                        children: [
+                          const Text(
+                            "Feri Administrator",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const Spacer(),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFD8EEDF),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: const [
+                                Icon(
+                                  Icons.circle,
+                                  size: 8,
+                                  color: Color(0xFF073D2E),
+                                ),
+                                SizedBox(width: 5),
+                                Text(
+                                  "Live Session",
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF073D2E),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
+                      const SizedBox(height: 3),
+                      const Text(
                         "admin@ferithrift.com",
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color: Colors.grey, fontSize: 13),
                       ),
-                      SizedBox(height: 5),
-                      Text(
-                        "Administrator Account",
+                      const SizedBox(height: 5),
+                      const Text(
+                        "Verified Moderator & Admin",
                         style: TextStyle(
                           fontSize: 12,
+                          fontWeight: FontWeight.w600,
                           color: Color(0xFF073D2E),
                         ),
                       ),
                     ],
                   ),
-                ),
-                Icon(
-                  Icons.shield_outlined,
-                  color: Color(0xFF073D2E),
-                  size: 28,
                 ),
               ],
             ),
@@ -331,7 +366,6 @@ class _AdminDashboardScreenState
     );
   }
 
-  // VERIFICATION LIST
 
   Widget verificationTile(Map<String, String> request) {
     return Container(
@@ -364,7 +398,6 @@ class _AdminDashboardScreenState
     );
   }
 
-  // VERIFICATION DETAILS
 
   void openVerificationDetails(Map<String, String> request) {
     showDialog(
@@ -378,7 +411,6 @@ class _AdminDashboardScreenState
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 const Center(
                   child: CircleAvatar(
                     radius: 35,
@@ -393,11 +425,11 @@ class _AdminDashboardScreenState
 
                 const SizedBox(height: 15),
 
-                detailRow("Seller Name", request["name"]!),
-                detailRow("Username", request["username"]!),
-                detailRow("Document", request["document"]!),
-                detailRow("Submitted", request["date"]!),
-                detailRow("Status", request["status"]!),
+                FeriDetailRow(title: "Seller Name", value: request["name"]!),
+                FeriDetailRow(title: "Username", value: request["username"]!),
+                FeriDetailRow(title: "Document", value: request["document"]!),
+                FeriDetailRow(title: "Submitted", value: request["date"]!),
+                FeriDetailRow(title: "Status", value: request["status"]!),
 
                 const SizedBox(height: 15),
 
@@ -453,7 +485,6 @@ class _AdminDashboardScreenState
               ],
             ),
           ),
-
           actions: [
             if (request["status"] == "Pending") ...[
               TextButton(
@@ -497,8 +528,6 @@ class _AdminDashboardScreenState
       },
     );
   }
-
-  // REJECTION DIALOG
 
   void showRejectionDialog(Map<String, String> request) {
     final controller = TextEditingController();
@@ -554,39 +583,12 @@ class _AdminDashboardScreenState
           ],
         );
       },
-    );
+    ).then((_) => controller.dispose());
   }
 
-  Widget detailRow(String title, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 12,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  // VERIFICATION PAGE
+
+
 
   Widget verificationPage() {
     final pending = requests
@@ -602,7 +604,6 @@ class _AdminDashboardScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           const Text(
             "Seller Verification",
             style: TextStyle(
@@ -697,8 +698,6 @@ class _AdminDashboardScreenState
     );
   }
 
-  // USER MANAGEMENT
-
   Widget usersPage() {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -741,7 +740,6 @@ class _AdminDashboardScreenState
     );
   }
 
-  // ADMIN SETTINGS
 
   Widget settingsPage() {
     return SingleChildScrollView(
@@ -749,13 +747,14 @@ class _AdminDashboardScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           const Text(
             "Admin Settings",
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 15),
+
+          // PRIVACY PROTECTION
 
           actionTile(
             Icons.shield_outlined,
@@ -771,28 +770,65 @@ class _AdminDashboardScreenState
             },
           ),
 
+
           actionTile(
             Icons.category_outlined,
             "Catalog Management",
             "Manage product categories and listings",
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const CatalogManagementScreen(),
+                ),
+              );
+            },
           ),
+
 
           actionTile(
             Icons.flag_outlined,
             "Reports & Moderation",
             "Review reported users and products",
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminReportsScreen(),
+                ),
+              );
+            },
           ),
+
+          // COMMISSION SETTINGS
 
           actionTile(
             Icons.account_balance_wallet_outlined,
             "Commission & Payments",
             "Manage marketplace commission",
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const CommissionSettingsScreen(),
+                ),
+              );
+            },
           ),
+
 
           actionTile(
             Icons.history,
             "Admin Activity Logs",
             "Review administrator activities",
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminActionLogsScreen(),
+                ),
+              );
+            },
           ),
 
           actionTile(
@@ -824,9 +860,9 @@ class _AdminDashboardScreenState
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
-
     final pages = [
       overviewPage(),
       verificationPage(),
@@ -843,7 +879,6 @@ class _AdminDashboardScreenState
 
     return Scaffold(
       backgroundColor: background,
-
       body: SafeArea(
         child: Column(
           children: [
