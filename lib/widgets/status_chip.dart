@@ -25,7 +25,7 @@ class StatusChip extends StatelessWidget {
   }) {
     return StatusChip(
       label: label,
-      backgroundColor: AppColors.success.withOpacity(0.15),
+      backgroundColor: AppColors.success.withValues(alpha: 0.15),
       textColor: AppColors.success,
       icon: icon,
     );
@@ -37,7 +37,7 @@ class StatusChip extends StatelessWidget {
   }) {
     return StatusChip(
       label: label,
-      backgroundColor: AppColors.warning.withOpacity(0.15),
+      backgroundColor: AppColors.warning.withValues(alpha: 0.15),
       textColor: AppColors.warning,
       icon: icon,
     );
@@ -49,7 +49,7 @@ class StatusChip extends StatelessWidget {
   }) {
     return StatusChip(
       label: label,
-      backgroundColor: AppColors.accent.withOpacity(0.15),
+      backgroundColor: AppColors.accent.withValues(alpha: 0.15),
       textColor: AppColors.accent,
       icon: icon,
     );
@@ -61,7 +61,7 @@ class StatusChip extends StatelessWidget {
   }) {
     return StatusChip(
       label: label,
-      backgroundColor: AppColors.primary.withOpacity(0.15),
+      backgroundColor: AppColors.primary.withValues(alpha: 0.15),
       textColor: AppColors.primary,
       icon: icon,
     );

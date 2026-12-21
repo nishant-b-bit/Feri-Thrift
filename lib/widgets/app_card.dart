@@ -23,7 +23,7 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveBorderColor = borderColor ?? AppColors.chip.withOpacity(0.5);
+    final effectiveBorderColor = borderColor ?? AppColors.chip.withValues(alpha: 0.5);
 
     final container = Container(
       margin: margin,
@@ -34,7 +34,7 @@ class AppCard extends StatelessWidget {
         border: Border.all(color: effectiveBorderColor),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
