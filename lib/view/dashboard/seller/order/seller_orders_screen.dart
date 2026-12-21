@@ -119,10 +119,10 @@ class _SellerOrdersScreenState extends State<SellerOrdersScreen>
           decoration: BoxDecoration(
             color: AppColors.card,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.chip.withOpacity(0.5)),
+            border: Border.all(color: AppColors.chip.withValues(alpha: 0.5)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.02),
+                color: Colors.black.withValues(alpha: 0.02),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
@@ -146,7 +146,7 @@ class _SellerOrdersScreenState extends State<SellerOrdersScreen>
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: AppColors.accent.withOpacity(0.15),
+                      color: AppColors.accent.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -169,7 +169,7 @@ class _SellerOrdersScreenState extends State<SellerOrdersScreen>
                     width: 60,
                     height: 60,
                     decoration: BoxDecoration(
-                      color: AppColors.chip.withOpacity(0.4),
+                      color: AppColors.chip.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(Icons.local_mall, color: AppColors.primary),
