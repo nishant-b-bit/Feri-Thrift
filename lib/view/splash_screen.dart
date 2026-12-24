@@ -45,42 +45,17 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 220,
-              width: 220,
-              child: Lottie.asset(
-                'assets/animation/ftsplash.json',
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return const AppLogoHeader(size: 120);
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              'FERI THRIFT',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primaryGreen,
-                letterSpacing: 2.0,
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Conscious Thrift Fashion',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: AppColors.grey,
-                letterSpacing: 0.8,
-              ),
-            ),
-          ],
+      body: SizedBox.expand(
+        child: Lottie.asset(
+          'assets/animation/ftsplash.json',
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return const Center(
+              child: AppLogoHeader(size: 150),
+            );
+          },
         ),
       ),
     );
