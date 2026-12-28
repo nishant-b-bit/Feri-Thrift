@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'constants/colors.dart';
+import 'firebase_options.dart';
+import 'view/splash_screen.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
@@ -11,9 +17,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SellerDashboardScreen(),
+      title: 'Feri Thrift',
+      theme: ThemeData(
+        scaffoldBackgroundColor: AppColors.background,
+        primaryColor: AppColors.primaryGreen,
+        fontFamily: 'Roboto',
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
+      ),
+      home: const SplashScreen(),
     );
   }
 }
