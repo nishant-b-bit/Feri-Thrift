@@ -3,11 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:feri_thrift/constants/colors.dart';
 import 'package:feri_thrift/constants/app_image.dart';
 import 'package:feri_thrift/widgets/app_button.dart';
-import 'package:feri_thrift/view_models/login_view_model.dart';
+import 'package:feri_thrift/viewmodel/user_view_model.dart';
+import 'package:feri_thrift/view/authentication/signup_page.dart';
+import 'package:feri_thrift/view/home/home_page.dart';
 import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  final LoginViewModel? viewModel;
+  final UserViewModel? viewModel;
 
   const LoginScreen({super.key, this.viewModel});
 
@@ -16,17 +18,20 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late final LoginViewModel _viewModel;
+  bool _useMobile = true;
+  bool _usePassword = false;
 
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  late final UserViewModel _viewModel;
+
   @override
   void initState() {
     super.initState();
-    _viewModel = widget.viewModel ?? LoginViewModel();
+    _viewModel = widget.viewModel ?? UserViewModel();
   }
 
   @override
@@ -34,48 +39,48 @@ class _LoginScreenState extends State<LoginScreen> {
     _phoneController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
-    _viewModel.dispose();
     super.dispose();
   }
 
-  Future<void> _handleAuthSubmit() async {
+  Future<void> _handleLoginSubmit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final destination = _viewModel.useMobile
-        ? _phoneController.text.trim()
-        : _emailController.text.trim();
+    if (_usePassword) {
+      final email = _emailController.text.trim();
+      final password = _passwordController.text.trim();
 
-    if (_viewModel.usePassword) {
-      final result = await _viewModel.loginWithPassword(
-        destination,
-        _passwordController.text.trim(),
+      final success = await _viewModel.loginWithEmailPassword(
+        email: email,
+        password: password,
       );
 
       if (!mounted) return;
-      if (result.isSuccess) {
-        _onAuthSuccess(result.message);
-      } else {
-        _showErrorSnackBar(result.message);
+      if (success) {
+        _navigateToDashboard('Welcome back!');
+      } else if (_viewModel.errorMessage != null) {
+        _showErrorSnackBar(_viewModel.errorMessage!);
       }
     } else {
-      final result = await _viewModel.sendOtp(destination);
+      final destination = _useMobile
+          ? _phoneController.text.trim()
+          : _emailController.text.trim();
+
+      final success = await _viewModel.sendOtp(destination: destination);
 
       if (!mounted) return;
-      if (result.isSuccess) {
+      if (success) {
         _showOtpModal(destination);
-      } else {
-        _showErrorSnackBar(result.message);
       }
     }
   }
 
   Future<void> _handleGoogleSignIn() async {
-    final result = await _viewModel.signInWithGoogle();
+    final success = await _viewModel.signInWithGoogle();
     if (!mounted) return;
-    if (result.isSuccess) {
-      _onAuthSuccess(result.message);
-    } else {
-      _showErrorSnackBar(result.message);
+    if (success) {
+      _navigateToDashboard('Logged in with Google.');
+    } else if (_viewModel.errorMessage != null) {
+      _showErrorSnackBar(_viewModel.errorMessage!);
     }
   }
 
@@ -125,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    _viewModel.useMobile
+                    _useMobile
                         ? 'Code sent to +977 $destination'
                         : 'Code sent to $destination',
                     style: const TextStyle(fontSize: 13, color: AppColors.muted),
@@ -172,18 +177,18 @@ class _LoginScreenState extends State<LoginScreen> {
                       }
 
                       final navigator = Navigator.of(context);
-                      final result = await _viewModel.verifyOtp(
-                        destination,
-                        otpController.text.trim(),
+                      final success = await _viewModel.verifyOtp(
+                        mobileNumber: destination,
+                        otpCode: otpController.text.trim(),
                       );
 
                       if (!mounted) return;
                       navigator.pop();
 
-                      if (result.isSuccess) {
-                        _onAuthSuccess(result.message);
-                      } else {
-                        _showErrorSnackBar(result.message);
+                      if (success) {
+                        _navigateToDashboard('Authentication successful!');
+                      } else if (_viewModel.errorMessage != null) {
+                        _showErrorSnackBar(_viewModel.errorMessage!);
                       }
                     },
                     height: 52,
@@ -193,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: TextButton(
                       onPressed: () {
                         Navigator.pop(bottomSheetContext);
-                        _handleAuthSubmit();
+                        _handleLoginSubmit();
                       },
                       child: const Text(
                         'Resend Code',
@@ -213,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _onAuthSuccess(String message) {
+  void _navigateToDashboard(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -221,10 +226,14 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
 
+    final isSeller = _viewModel.currentUser?.accountType == 'Wardrobe Seller';
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => const SellerDashboardScreen(),
+        builder: (context) => isSeller
+            ? const SellerDashboardScreen()
+            : const HomePage(),
       ),
     );
   }
@@ -292,7 +301,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        _viewModel.useMobile ? 'Mobile Number' : 'Email Address',
+                        _useMobile ? 'Mobile Number' : 'Email Address',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -301,8 +310,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    _viewModel.useMobile ? _buildPhoneField() : _buildEmailField(),
-                    if (_viewModel.usePassword) ...[
+                    _useMobile ? _buildPhoneField() : _buildEmailField(),
+                    if (_usePassword) ...[
                       const SizedBox(height: 14),
                       const Align(
                         alignment: Alignment.centerLeft,
@@ -323,7 +332,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          _viewModel.usePassword
+                          _usePassword
                               ? 'Login with Password'
                               : 'Fast login with SMS OTP',
                           style: const TextStyle(
@@ -332,14 +341,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                         TextButton(
-                          onPressed: _viewModel.togglePasswordMode,
+                          onPressed: () {
+                            setState(() => _usePassword = !_usePassword);
+                          },
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.zero,
                             minimumSize: const Size(0, 0),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           child: Text(
-                            _viewModel.usePassword
+                            _usePassword
                                 ? 'Use OTP Code instead'
                                 : 'Use Password instead',
                             style: const TextStyle(
@@ -353,12 +364,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 24),
                     AppPrimaryButton(
-                      label: _viewModel.usePassword
+                      label: _usePassword
                           ? 'Sign In'
-                          : (_viewModel.useMobile ? 'Send OTP Code' : 'Send Login Code'),
+                          : (_useMobile ? 'Send OTP Code' : 'Send Login Code'),
                       icon: Icons.login,
                       isLoading: _viewModel.isLoading,
-                      onPressed: _handleAuthSubmit,
+                      onPressed: _handleLoginSubmit,
                       height: 52,
                     ),
                     const SizedBox(height: 24),
@@ -369,6 +380,33 @@ class _LoginScreenState extends State<LoginScreen> {
                       icon: Icons.g_mobiledata,
                       onPressed: _viewModel.isLoading ? null : _handleGoogleSignIn,
                       height: 48,
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          "Don't have an account? ",
+                          style: TextStyle(color: AppColors.muted),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const SignupScreen(),
+                              ),
+                            );
+                          },
+                          child: const Text(
+                            "Sign Up",
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 16),
                   ],
@@ -416,10 +454,10 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _toggleItem(String label, IconData icon, bool mobile) {
-    final selected = _viewModel.useMobile == mobile;
+    final selected = _useMobile == mobile;
     return Expanded(
       child: GestureDetector(
-        onTap: () => _viewModel.toggleMobileEmail(mobile),
+        onTap: () => setState(() => _useMobile = mobile),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 11),
