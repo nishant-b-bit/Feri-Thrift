@@ -1,9 +1,11 @@
-import 'package:feri_thrift/view/authentication/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'constants/colors.dart';
 import 'firebase_options.dart';
+import 'view/authentication/login_page.dart';
+import 'view/authentication/signup_page.dart';
+import 'view/authentication/forgot_password_page.dart';
 import 'view/splash_screen.dart';
 
 void main() async {
@@ -28,7 +30,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
-      home: const SignupScreen(),
+      home: const LoginScreen(),
     );
   }
 }
