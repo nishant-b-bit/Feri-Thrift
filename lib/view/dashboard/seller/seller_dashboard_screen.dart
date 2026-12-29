@@ -1,9 +1,11 @@
 
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:feri_thrift/constants/colors.dart';
 import 'package:feri_thrift/widgets/app_card.dart';
 import 'package:feri_thrift/widgets/status_chip.dart';
 import 'package:feri_thrift/widgets/section_header.dart';
+<<<<<<< Updated upstream:lib/view/dashboard/seller/seller_dashboard_screen.dart
 import 'listing/create_listing_screen.dart';
 import 'listing/my_listing_screen.dart';
 import 'order/seller_orders_screen.dart';
@@ -12,6 +14,18 @@ import 'earnings/earnings_screen.dart';
 import 'analytics/seller_analytics_screen.dart';
 import 'settings/shipping_settings_screen.dart';
 import 'settings/smart_price_screen.dart';
+=======
+import 'package:feri_thrift/view/authentication/login_page.dart';
+import 'package:feri_thrift/view/home/home_page.dart';
+import 'Listing/create_listing_screen.dart';
+import 'Listing/my_listing_screen.dart';
+import 'Order/seller_orders_screen.dart';
+import 'Order/sale_notification_screen.dart';
+import 'Earnings/earnings_screen.dart';
+import 'Analytics/seller_analytics_screen.dart';
+import 'Settings/shipping_settings_screen.dart';
+import 'Settings/smart_price_screen.dart';
+>>>>>>> Stashed changes:lib/view/Dashboard/seller/seller_dashboard_screen.dart
 
 class SellerDashboardScreen extends StatefulWidget {
   const SellerDashboardScreen({super.key});
@@ -21,6 +35,64 @@ class SellerDashboardScreen extends StatefulWidget {
 }
 
 class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
+  Future<void> _handleLogout() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.card,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text(
+            'Log Out',
+            style: TextStyle(
+              color: AppColors.primary,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: const Text(
+            'Are you sure you want to log out of Feri Thrift?',
+            style: TextStyle(color: AppColors.muted),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: AppColors.muted),
+              ),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.error,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Log Out'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm == true) {
+      try {
+        await FirebaseAuth.instance.signOut();
+      } catch (_) {}
+
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+        (route) => false,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,6 +142,23 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                 ),
               );
             },
+          ),
+          IconButton(
+            icon: const Icon(Icons.shopping_bag_outlined, color: Colors.white),
+            tooltip: 'Buyer Mode',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const HomePage(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.logout, color: Colors.white),
+            tooltip: 'Log Out',
+            onPressed: _handleLogout,
           ),
         ],
       ),
@@ -280,17 +369,10 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                   },
                 ),
                 _buildToolTile(
-                  title: 'Shipping Hub',
-                  subtitle: 'Rates & Labels',
-                  icon: Icons.local_shipping,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ShippingSettingsScreen(),
-                      ),
-                    );
-                  },
+                  title: 'Log Out',
+                  subtitle: 'Exit account',
+                  icon: Icons.logout,
+                  onTap: _handleLogout,
                 ),
               ],
             ),
