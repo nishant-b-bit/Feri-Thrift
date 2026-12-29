@@ -1,3 +1,6 @@
+import 'package:feri_thrift/view/authentication/forgot_password_page.dart';
+import 'package:feri_thrift/view/authentication/login_page.dart';
+import 'package:feri_thrift/view/authentication/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -27,7 +30,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
-      home: const SplashScreen(),
+      home: const LoginScreen(),
     );
   }
 }
