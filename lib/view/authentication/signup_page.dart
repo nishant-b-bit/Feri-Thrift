@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
+<<<<<<< Updated upstream
+=======
+import 'package:feri_thrift/view/authentication/login_page.dart';
+import 'package:feri_thrift/view/home/home_page.dart';
+import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
+import '../../viewmodel/user_view_model.dart';
+>>>>>>> Stashed changes
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -14,6 +21,72 @@ class _SignupScreenState extends State<SignupScreen> {
   bool agreed = false;
 
   @override
+<<<<<<< Updated upstream
+=======
+  void dispose() {
+    _fullNameController.dispose();
+    _mobileNumberController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _userViewModel.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleSignUp() async {
+    final fullName = _fullNameController.text.trim();
+    final mobileNumber = _mobileNumberController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    if (fullName.isEmpty || mobileNumber.isEmpty || email.isEmpty || password.isEmpty) {
+      _showSnackBar('Please fill in all input fields.');
+      return;
+    }
+
+    if (password.length < 6) {
+      _showSnackBar('Password must be at least 6 characters.');
+      return;
+    }
+
+    final accountType = explorerSelected ? 'Thrift Explorer' : 'Wardrobe Seller';
+
+    final success = await _userViewModel.signUp(
+      fullName: fullName,
+      mobileNumber: mobileNumber,
+      email: email,
+      password: password,
+      accountType: accountType,
+    );
+
+    if (!mounted) return;
+
+    if (success) {
+      _showSnackBar('Account created successfully!');
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (context) => explorerSelected
+              ? const HomePage()
+              : const SellerDashboardScreen(),
+        ),
+        (route) => false,
+      );
+    } else {
+      _showSnackBar(_userViewModel.errorMessage ?? 'Failed to create account.');
+    }
+  }
+
+  void _showSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
+>>>>>>> Stashed changes
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.offWhite,
@@ -255,6 +328,59 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                 ),
+<<<<<<< Updated upstream
+=======
+                const SizedBox(height: 25),
+                const Row(
+                  children: [
+                    Expanded(child: Divider()),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 15),
+                      child: Text("OR SIGN UP WITH"),
+                    ),
+                    Expanded(child: Divider()),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.cardLight,
+                      foregroundColor: Colors.black,
+                      elevation: 0,
+                    ),
+                    child: const Text("G  Google"),
+                  ),
+                ),
+                const SizedBox(height: 25),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text("Already have an account? "),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "Sign In",
+                        style: TextStyle(
+                          color: AppColors.primaryDark,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+>>>>>>> Stashed changes
               ],
             ),
 
