@@ -1,10 +1,14 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:lottie/lottie.dart';
 
-import '../constants/colors.dart';
-import '../widgets/logo_header.dart';
-import 'buyer/checkout_page.dart';
+import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/widgets/logo_header.dart';
+import 'package:feri_thrift/repository/user_repo_impl.dart';
+import 'package:feri_thrift/view/authentication/signup_page.dart';
+import 'package:feri_thrift/view/home/home_page.dart';
+import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -19,19 +23,41 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) => const CheckoutPage(),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              return FadeTransition(opacity: animation, child: child);
-            },
-            transitionDuration: const Duration(milliseconds: 600),
-          ),
-        );
+    _checkAuthAndNavigate();
+  }
+
+  void _checkAuthAndNavigate() {
+    _timer = Timer(const Duration(seconds: 3), () async {
+      if (!mounted) return;
+
+      final firebaseUser = FirebaseAuth.instance.currentUser;
+
+      Widget targetScreen = const SignupScreen();
+
+      if (firebaseUser != null) {
+        try {
+          final userDoc = await UserRepoImpl().getUserData(firebaseUser.uid);
+          if (userDoc?.accountType == 'Wardrobe Seller') {
+            targetScreen = const SellerDashboardScreen();
+          } else {
+            targetScreen = const HomePage();
+          }
+        } catch (_) {
+          targetScreen = const HomePage();
+        }
       }
+
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) => targetScreen,
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+          transitionDuration: const Duration(milliseconds: 600),
+        ),
+      );
     });
   }
 
