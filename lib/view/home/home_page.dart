@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/view/dashboard/seller/seller_dashboard_screen.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -13,7 +14,7 @@ class HomePage extends StatelessWidget {
 
       appBar: AppBar(
         backgroundColor: AppColors.homeBg,
-
+        elevation: 0,
         title: Row(
           children: [
             Image.asset(
@@ -21,9 +22,7 @@ class HomePage extends StatelessWidget {
               height: 35,
               width: 35,
             ),
-
             const SizedBox(width: 8),
-
             const Text(
               'Feri Thrift',
               style: TextStyle(
@@ -35,11 +34,20 @@ class HomePage extends StatelessWidget {
           ],
         ),
 
-        actions: const [
-          Icon(Icons.notifications_none, color: Colors.black),
-          SizedBox(width: 15),
-          Icon(Icons.person_outline, color: Colors.black),
-          SizedBox(width: 10),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.storefront_outlined, color: Colors.black),
+            tooltip: 'Seller Hub',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SellerDashboardScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(width: 4),
         ],
       ),
 
@@ -244,6 +252,16 @@ class HomePage extends StatelessWidget {
         selectedItemColor: green,
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          if (index == 3) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SellerDashboardScreen(),
+              ),
+            );
+          }
+        },
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
@@ -258,8 +276,8 @@ class HomePage extends StatelessWidget {
             label: 'Search',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: 'Profile',
+            icon: Icon(Icons.storefront_outlined),
+            label: 'Seller Hub',
           ),
         ],
       ),
