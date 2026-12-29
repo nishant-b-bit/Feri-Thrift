@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'constants/colors.dart';
-import 'firebase_options.dart';
-import 'view/splash_screen.dart';
+import 'package:feri_thrift/firebase_options.dart';
+import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/view/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,8 +22,7 @@ class MyApp extends StatelessWidget {
       title: 'Feri Thrift',
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.background,
-        primaryColor: AppColors.primaryGreen,
-        fontFamily: 'Roboto',
+        primaryColor: AppColors.primary,
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
       home: const SplashScreen(),
