@@ -78,4 +78,31 @@ class UserRepoImpl implements UserRepo {
       throw Exception('Failed to fetch user data: $e');
     }
   }
+
+  @override
+  Future<void> sendPasswordResetEmail(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'user-not-found':
+          throw Exception('No user found with this email address.');
+        case 'invalid-email':
+          throw Exception('The email address is invalid.');
+        default:
+          throw Exception(e.message ?? 'Failed to send password reset email.');
+      }
+    } catch (e) {
+      throw Exception('An unexpected error occurred: $e');
+    }
+  }
+
+  @override
+  Future<void> updateUserProfile(String uid, Map<String, dynamic> data) async {
+    try {
+      await _firestore.collection('users').doc(uid).update(data);
+    } catch (e) {
+      throw Exception('Failed to update profile: $e');
+    }
+  }
 }

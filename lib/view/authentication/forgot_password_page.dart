@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
 import '../../constants/colors.dart';
+import '../../viewmodel/user_view_model.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
@@ -20,6 +21,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
+  final UserViewModel _viewModel = UserViewModel();
 
   String completePhoneNumber = '';
 
@@ -27,10 +29,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   void dispose() {
     emailController.dispose();
     phoneController.dispose();
+    _viewModel.dispose();
     super.dispose();
   }
 
-  void sendReset() {
+  Future<void> sendReset() async {
     if (isEmail) {
       final email = emailController.text.trim();
 
@@ -43,11 +46,25 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Reset link requested for $email'),
-        ),
-      );
+      final success = await _viewModel.sendPasswordResetEmail(email);
+      if (!mounted) return;
+
+      if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Password reset email sent! Check your inbox.'),
+            backgroundColor: Colors.green,
+          ),
+        );
+        Navigator.pop(context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_viewModel.errorMessage ?? 'Failed to send reset email'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     } else {
       if (phoneController.text.trim().isEmpty || completePhoneNumber.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -60,7 +77,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Reset code requested for $completePhoneNumber'),
+          content: Text('Reset code requested for $completePhoneNumber (Sandbox)'),
         ),
       );
     }
@@ -133,11 +150,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: isEmail ? _emailInput() : _phoneInput(),
               ),
               const SizedBox(height: 30),
-              CustomButton(
-                text: isEmail ? 'Send Reset Link' : 'Send Reset Code',
-                onPressed: sendReset,
-                icon: Icons.arrow_forward,
-              ),
+              _viewModel.isLoading
+                  ? const CircularProgressIndicator(color: AppColors.primaryGreen)
+                  : CustomButton(
+                      text: isEmail ? 'Send Reset Link' : 'Send Reset Code',
+                      onPressed: sendReset,
+                      icon: Icons.arrow_forward,
+                    ),
               const SizedBox(height: 35),
               SecurityInfoCard(
                 text: isEmail

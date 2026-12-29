@@ -10,4 +10,8 @@ abstract class UserRepo {
   });
 
   Future<UserModel?> getUserData(String uid);
+
+  Future<void> sendPasswordResetEmail(String email);
+
+  Future<void> updateUserProfile(String uid, Map<String, dynamic> data);
 }
