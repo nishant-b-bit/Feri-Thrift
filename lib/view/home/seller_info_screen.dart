@@ -1,17 +1,25 @@
-
 import 'package:flutter/material.dart';
-
 import '../feri_widgets.dart';
 
 class SellerInfoScreen extends StatelessWidget {
-  const SellerInfoScreen({super.key});
+  final String? sellerId;
+  final String? sellerName;
+
+  const SellerInfoScreen({
+    super.key,
+    this.sellerId,
+    this.sellerName,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final effectiveName = sellerName ?? 'Retro Nepal';
+    final handleName = '@${effectiveName.toLowerCase().replaceAll(' ', '_')}';
+    final effectiveId = sellerId ?? 'seller_default';
+
     return Scaffold(
       backgroundColor: FeriColors.background,
       appBar: const FeriAppBar(title: 'Seller Information'),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -27,33 +35,40 @@ class SellerInfoScreen extends StatelessWidget {
                 children: [
                   const SellerAvatar(),
                   const SizedBox(width: 12),
-
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '@kathmandu_vintage',
-                          style: TextStyle(
+                          handleName,
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 15,
                           ),
                         ),
-                        SizedBox(height: 6),
-                        Row(
+                        const SizedBox(height: 4),
+                        Text(
+                          effectiveName,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: FeriColors.muted,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Row(
                           children: [
-                            Icon(Icons.star,
-                                color: Colors.amber, size: 17),
+                            Icon(Icons.star, color: Colors.amber, size: 17),
                             SizedBox(width: 4),
                             Text('4.8 (2.3k reviews)'),
                           ],
                         ),
-                        SizedBox(height: 6),
+                        const SizedBox(height: 6),
                         Text(
-                          'Verified Seller',
-                          style: TextStyle(
+                          'Verified Seller • ID: $effectiveId',
+                          style: const TextStyle(
                             color: FeriColors.primary,
                             fontWeight: FontWeight.bold,
+                            fontSize: 12,
                           ),
                         ),
                       ],
@@ -62,21 +77,17 @@ class SellerInfoScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             const FeriSectionTitle('About Seller'),
-
             const Text(
               'Passionate about vintage fashion. '
-                  'Providing authentic thrift products '
-                  'and quality clothing.',
+              'Providing authentic thrift products '
+              'and quality clothing.',
               style: TextStyle(
                 height: 1.5,
                 color: FeriColors.muted,
               ),
             ),
-
             const FeriSectionTitle('Seller Statistics'),
-
             Row(
               children: [
                 _statCard(Icons.shopping_bag, '523', 'Items Sold'),
@@ -86,9 +97,7 @@ class SellerInfoScreen extends StatelessWidget {
                 _statCard(Icons.access_time, '1 hr', 'Response Time'),
               ],
             ),
-
             const FeriSectionTitle('Seller Location'),
-
             Container(
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
@@ -97,20 +106,15 @@ class SellerInfoScreen extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.location_on,
-                      color: FeriColors.primary),
+                  Icon(Icons.location_on, color: FeriColors.primary),
                   SizedBox(width: 10),
                   Text('Kathmandu, Nepal'),
                 ],
               ),
             ),
-
             const FeriSectionTitle('More from this Seller'),
-
             const ProductImage(height: 180),
-
             const SizedBox(height: 25),
-
             FeriButton(
               title: 'Message Seller',
               icon: Icons.chat_outlined,
@@ -155,4 +159,3 @@ class SellerInfoScreen extends StatelessWidget {
     );
   }
 }
-

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'constants/colors.dart';
-import 'firebase_options.dart';
-import 'view/authentication/login_page.dart';
+import 'package:feri_thrift/constants/colors.dart';
+import 'package:feri_thrift/firebase_options.dart';
+import 'package:feri_thrift/view/authentication/signup_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
       ),
-      home: const LoginScreen(),
+      home: const SignupScreen(),
     );
   }
 }
