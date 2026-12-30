@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
 import '../../viewmodel/user_view_model.dart';
+import 'login_page.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -60,7 +61,11 @@ class _SignupScreenState extends State<SignupScreen> {
     if (!mounted) return;
 
     if (success) {
-      _showSnackBar('Account created successfully!');
+      _showSnackBar('Account created successfully! Please log in.');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
+      );
     } else {
       _showSnackBar(_userViewModel.errorMessage ?? 'Failed to create account.');
     }
@@ -362,7 +367,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     const Text("Already have an account? "),
                     GestureDetector(
                       onTap: () {
-                        Navigator.pop(context);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const LoginScreen()),
+                        );
                       },
                       child: const Text(
                         "Sign In",

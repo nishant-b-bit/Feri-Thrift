@@ -1,5 +1,6 @@
-
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../viewmodel/user_view_model.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -9,25 +10,78 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
+  final UserViewModel _viewModel = UserViewModel();
 
   TextEditingController nameController =
-  TextEditingController(text: "Pemba Sherpa");
+      TextEditingController(text: "Pemba Sherpa");
 
   TextEditingController usernameController =
-  TextEditingController(text: "pemba_ktm");
+      TextEditingController(text: "pemba_ktm");
 
   TextEditingController bioController =
-  TextEditingController(text: "Love finding unique thrift pieces.");
+      TextEditingController(text: "Love finding unique thrift pieces.");
 
   TextEditingController locationController =
-  TextEditingController(text: "Lazimpat, Kathmandu");
+      TextEditingController(text: "Lazimpat, Kathmandu");
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    usernameController.dispose();
+    bioController.dispose();
+    locationController.dispose();
+    _viewModel.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveChanges() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      final success = await _viewModel.updateUserProfile(user.uid, {
+        'fullName': nameController.text.trim(),
+        'username': usernameController.text.trim(),
+        'bio': bioController.text.trim(),
+        'location': locationController.text.trim(),
+        'updatedAt': DateTime.now().toIso8601String(),
+      });
+
+      if (!mounted) return;
+
+      if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Profile updated successfully!"),
+            backgroundColor: Colors.green,
+          ),
+        );
+        Navigator.pop(context, {
+          "name": nameController.text,
+          "username": usernameController.text,
+          "bio": bioController.text,
+          "location": locationController.text,
+        });
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_viewModel.errorMessage ?? "Failed to update profile"),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } else {
+      Navigator.pop(context, {
+        "name": nameController.text,
+        "username": usernameController.text,
+        "bio": bioController.text,
+        "location": locationController.text,
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAF3),
-
       appBar: AppBar(
         backgroundColor: const Color(0xFFFAFAF3),
         elevation: 0,
@@ -46,14 +100,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ),
         centerTitle: true,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // Profile Picture
             const Center(
               child: Column(
@@ -62,9 +113,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     radius: 55,
                     backgroundColor: Color(0xFFE5E8DE),
                   ),
-
                   SizedBox(height: 10),
-
                   Text(
                     "Change Profile Photo",
                     style: TextStyle(
@@ -75,17 +124,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ],
               ),
             ),
-
             const SizedBox(height: 30),
-
             // Full Name
             const Text(
               "Full Name",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 8),
-
             TextField(
               controller: nameController,
               decoration: InputDecoration(
@@ -98,17 +143,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             // Username
             const Text(
               "Username",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 8),
-
             TextField(
               controller: usernameController,
               decoration: InputDecoration(
@@ -121,17 +162,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             // Bio
             const Text(
               "Bio",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 8),
-
             TextField(
               controller: bioController,
               maxLines: 3,
@@ -145,17 +182,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             // Location
             const Text(
               "Location",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 8),
-
             TextField(
               controller: locationController,
               decoration: InputDecoration(
@@ -169,43 +202,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 35),
-
             // Save Changes Button
             SizedBox(
               width: double.infinity,
               height: 55,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context, {
-                    "name": nameController.text,
-                    "username": usernameController.text,
-                    "bio": bioController.text,
-                    "location": locationController.text,
-                  });
-                },
-
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF073D2E),
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                ),
-
-                child: const Text(
-                  "Save Changes",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              child: _viewModel.isLoading
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xFF073D2E)))
+                  : ElevatedButton(
+                      onPressed: _saveChanges,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF073D2E),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      child: const Text(
+                        "Save Changes",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
             ),
-
             const SizedBox(height: 15),
-
             // Cancel Button
             SizedBox(
               width: double.infinity,
@@ -226,7 +248,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 child: const Text("Cancel"),
               ),
             ),
-
           ],
         ),
       ),
