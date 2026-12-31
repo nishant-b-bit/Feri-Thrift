@@ -3,6 +3,7 @@ import 'package:feri_thrift/constants/colors.dart';
 import 'package:feri_thrift/widgets/app_card.dart';
 import 'package:feri_thrift/widgets/status_chip.dart';
 import 'package:feri_thrift/widgets/section_header.dart';
+import '../../home/home_page.dart';
 import 'Listing/create_listing_screen.dart';
 import 'Listing/my_listing_screen.dart';
 import 'Order/seller_orders_screen.dart';
@@ -20,16 +21,27 @@ class SellerDashboardScreen extends StatefulWidget {
 }
 
 class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
+  void _switchToBuyerMode() {
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomePage()),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.primaryGreen,
         elevation: 0,
-        title: Column(
+        title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
               'Seller Hub',
               style: TextStyle(
@@ -77,15 +89,80 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Revenue & Quick Metrics Header Card
+            Container(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.primaryGreen.withAlpha(50)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(10),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryGreen.withAlpha(20),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.shopping_bag_outlined, color: AppColors.primaryGreen, size: 22),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Seller Mode Active',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                        Text(
+                          'Want to shop for thrift items?',
+                          style: TextStyle(fontSize: 11, color: AppColors.grey),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: _switchToBuyerMode,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primaryGreen,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    icon: const Icon(Icons.swap_horiz, size: 16),
+                    label: const Text(
+                      'Buyer Mode',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: AppColors.primary,
+                color: AppColors.primaryGreen,
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withAlpha(13),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -110,7 +187,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.accent.withOpacity(0.3),
+                          color: Colors.white24,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
@@ -126,7 +203,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    '\$1,482.50',
+                    'NPR 148,250',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 32,
@@ -161,8 +238,8 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                       Expanded(
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.accent,
-                            foregroundColor: Colors.white,
+                            backgroundColor: Colors.white,
+                            foregroundColor: AppColors.primaryGreen,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -187,7 +264,6 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
 
             const SizedBox(height: 24),
 
-            // Performance Metrics Cards Grid
             Row(
               children: [
                 Expanded(
@@ -195,7 +271,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                     title: 'Active Listings',
                     value: '24 Items',
                     icon: Icons.storefront,
-                    color: AppColors.primary,
+                    color: AppColors.primaryGreen,
                     onTap: () {
                       Navigator.push(
                         context,
@@ -212,7 +288,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                     title: 'Pending Orders',
                     value: '5 Orders',
                     icon: Icons.local_shipping_outlined,
-                    color: AppColors.accent,
+                    color: AppColors.accentGold,
                     onTap: () {
                       Navigator.push(
                         context,
@@ -313,24 +389,24 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             _buildRecentOrderItem(
               orderId: '#FT-9821',
               title: '90s Vintage Leather Jacket',
-              price: '\$145.00',
+              price: 'NPR 4,500',
               buyer: 'Alex M.',
               status: 'Ready to Ship',
-              statusColor: AppColors.accent,
+              statusColor: AppColors.accentGold,
             ),
             _buildRecentOrderItem(
               orderId: '#FT-9819',
               title: 'Retro Oversized Knit Sweater',
-              price: '\$58.00',
+              price: 'NPR 1,800',
               buyer: 'Samantha K.',
               status: 'In Transit',
-              statusColor: AppColors.primary,
+              statusColor: AppColors.primaryGreen,
             ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.primaryGreen,
         onPressed: () {
           Navigator.push(
             context,
@@ -366,7 +442,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Icon(icon, color: color, size: 24),
-              const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.muted),
+              const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.grey),
             ],
           ),
           const SizedBox(height: 12),
@@ -383,7 +459,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             title,
             style: const TextStyle(
               fontSize: 12,
-              color: AppColors.muted,
+              color: AppColors.grey,
             ),
           ),
         ],
@@ -406,10 +482,10 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppColors.chip.withOpacity(0.4),
+              color: AppColors.lightGrey,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: AppColors.primary, size: 20),
+            child: Icon(icon, color: AppColors.primaryGreen, size: 20),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -431,7 +507,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 11,
-                    color: AppColors.muted,
+                    color: AppColors.grey,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -461,10 +537,10 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.chip.withOpacity(0.5),
+              color: AppColors.lightGrey,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.shopping_bag_outlined, color: AppColors.primary),
+            child: const Icon(Icons.shopping_bag_outlined, color: AppColors.primaryGreen),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -479,7 +555,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.muted,
+                        color: AppColors.grey,
                       ),
                     ),
                     Text(
@@ -487,7 +563,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
+                        color: AppColors.primaryGreen,
                       ),
                     ),
                   ],
@@ -508,11 +584,11 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
                   children: [
                     Text(
                       'Buyer: $buyer',
-                      style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                      style: const TextStyle(fontSize: 12, color: AppColors.grey),
                     ),
                     StatusChip(
                       label: status,
-                      backgroundColor: statusColor.withOpacity(0.15),
+                      backgroundColor: statusColor.withAlpha(35),
                       textColor: statusColor,
                       fontSize: 10,
                     ),
