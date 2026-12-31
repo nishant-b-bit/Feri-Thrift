@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../constants/colors.dart';
 import '../../widgets/logout_confirm_dialog.dart';
+import '../Dashboard/seller/seller_dashboard_screen.dart';
 import 'address_book_page.dart';
 import 'notification_settings_page.dart';
 
@@ -14,6 +15,7 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   bool _isLoggingOut = false;
+  bool _isSellerMode = false;
 
   Future<void> _handleLogout() async {
     final confirmed = await showLogoutConfirmDialog(context);
@@ -41,7 +43,7 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
+        title: const Text('Settings & Profile', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -69,7 +71,80 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
             ),
+            const SizedBox(height: 20),
+
+            const Text(
+              'Account & Seller Mode',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.textDark),
+            ),
+            const SizedBox(height: 8),
+
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.primaryGreen.withAlpha(40)),
+              ),
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    secondary: Icon(
+                      _isSellerMode ? Icons.storefront : Icons.shopping_bag_outlined,
+                      color: AppColors.primaryGreen,
+                    ),
+                    title: Text(
+                      _isSellerMode ? 'Seller Mode Active' : 'Seller Mode',
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                    ),
+                    subtitle: Text(
+                      _isSellerMode
+                          ? 'Switch to manage listings & sales'
+                          : 'Turn on to switch from Buyer to Seller view',
+                      style: const TextStyle(fontSize: 11, color: AppColors.grey),
+                    ),
+                    value: _isSellerMode,
+                    activeTrackColor: AppColors.primaryGreen,
+                    onChanged: (val) {
+                      setState(() => _isSellerMode = val);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(val ? 'Seller Mode Enabled' : 'Buyer Mode Enabled'),
+                          duration: const Duration(seconds: 1),
+                        ),
+                      );
+                    },
+                  ),
+                  _buildDivider(),
+                  ListTile(
+                    leading: const Icon(Icons.storefront_outlined, color: AppColors.primaryGreen),
+                    title: const Text(
+                      'Go to Merchant Hub',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.primaryGreen),
+                    ),
+                    subtitle: const Text(
+                      'Manage listings, orders, earnings & analytics',
+                      style: TextStyle(fontSize: 11, color: AppColors.grey),
+                    ),
+                    trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.primaryGreen),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const SellerDashboardScreen()),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+
             const SizedBox(height: 24),
+
+            const Text(
+              'Preferences & Help',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.textDark),
+            ),
+            const SizedBox(height: 8),
+
             Container(
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
               child: Column(

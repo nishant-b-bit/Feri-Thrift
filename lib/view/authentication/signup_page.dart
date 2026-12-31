@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:feri_thrift/constants/colors.dart';
+
 import '../../viewmodel/user_view_model.dart';
 import 'login_page.dart';
 
@@ -18,7 +19,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
   final UserViewModel _userViewModel = UserViewModel();
 
-  bool explorerSelected = true;
   bool showPassword = false;
   bool agreed = false;
 
@@ -48,14 +48,12 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
 
-    final accountType = explorerSelected ? 'Thrift Explorer' : 'Wardrobe Seller';
-
     final success = await _userViewModel.signUp(
       fullName: fullName,
       mobileNumber: mobileNumber,
       email: email,
       password: password,
-      accountType: accountType,
+      accountType: 'Buyer',
     );
 
     if (!mounted) return;
@@ -83,9 +81,9 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.offWhite,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.offWhite,
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -94,7 +92,7 @@ class _SignupScreenState extends State<SignupScreen> {
         title: const Text(
           "● FERITHRIFT",
           style: TextStyle(
-            color: AppColors.primaryDark,
+            color: AppColors.primaryGreen,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -111,13 +109,18 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 15),
                 CircleAvatar(
                   radius: 43,
-                  backgroundColor: AppColors.softGreenBg,
+                  backgroundColor: AppColors.logoBg,
                   child: ClipOval(
                     child: Image.asset(
                       'assets/image/img.png',
                       width: 86,
                       height: 86,
                       fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => const Icon(
+                        Icons.checkroom,
+                        size: 45,
+                        color: AppColors.primaryGreen,
+                      ),
                     ),
                   ),
                 ),
@@ -131,68 +134,17 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  "Buy, sell, and re-wear authentic vintage & "
-                  "pre-loved fashion across Nepal.",
+                  "Discover authentic vintage & pre-loved fashion across Nepal.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.grey,
-                  ),
-                ),
-                const SizedBox(height: 25),
-                Container(
-                  padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(
-                    color: AppColors.lightSage,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              explorerSelected = true;
-                            });
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: explorerSelected
-                                ? AppColors.primaryMedium
-                                : AppColors.lightSage,
-                            foregroundColor: explorerSelected
-                                ? Colors.white
-                                : Colors.black,
-                            elevation: 0,
-                          ),
-                          child: const Text("Thrift Explorer"),
-                        ),
-                      ),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              explorerSelected = false;
-                            });
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: !explorerSelected
-                                ? AppColors.primaryMedium
-                                : AppColors.lightSage,
-                            foregroundColor: !explorerSelected
-                                ? Colors.white
-                                : Colors.black,
-                            elevation: 0,
-                          ),
-                          child: const Text("Wardrobe Seller"),
-                        ),
-                      ),
-                    ],
+                    fontSize: 14,
+                    color: AppColors.grey,
                   ),
                 ),
                 const SizedBox(height: 25),
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Full Name"),
+                  child: Text("Full Name", style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -201,7 +153,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: "e.g. Salina Shakya",
                     prefixIcon: const Icon(Icons.person_outline),
                     filled: true,
-                    fillColor: AppColors.cardLight,
+                    fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -211,7 +163,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 18),
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Mobile Number"),
+                  child: Text("Mobile Number", style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -221,7 +173,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: "+977 98XXXXXXXX",
                     prefixIcon: const Icon(Icons.phone_android),
                     filled: true,
-                    fillColor: AppColors.cardLight,
+                    fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -231,7 +183,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 18),
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Email Address"),
+                  child: Text("Email Address", style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -241,7 +193,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: "example@gmail.com",
                     prefixIcon: const Icon(Icons.email_outlined),
                     filled: true,
-                    fillColor: AppColors.cardLight,
+                    fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -251,14 +203,14 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 18),
                 const Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Create Password"),
+                  child: Text("Create Password", style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _passwordController,
                   obscureText: !showPassword,
                   decoration: InputDecoration(
-                    hintText: "Minimum 8 characters",
+                    hintText: "Minimum 6 characters",
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: () {
@@ -273,7 +225,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                     filled: true,
-                    fillColor: AppColors.cardLight,
+                    fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide.none,
@@ -286,7 +238,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   children: [
                     Checkbox(
                       value: agreed,
-                      activeColor: AppColors.primaryDark,
+                      activeColor: AppColors.primaryGreen,
                       onChanged: (value) {
                         setState(() {
                           agreed = value!;
@@ -305,7 +257,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
+                const SizedBox(height: 20),
                 SizedBox(
                   width: double.infinity,
                   height: 55,
@@ -314,7 +266,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ? _handleSignUp
                         : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryMedium,
+                      backgroundColor: AppColors.primaryGreen,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
@@ -331,33 +283,8 @@ class _SignupScreenState extends State<SignupScreen> {
                           )
                         : const Text(
                             "Create Account & Continue →",
-                            style: TextStyle(fontSize: 16),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
-                  ),
-                ),
-                const SizedBox(height: 25),
-                const Row(
-                  children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15),
-                      child: Text("OR SIGN UP WITH"),
-                    ),
-                    Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.cardLight,
-                      foregroundColor: Colors.black,
-                      elevation: 0,
-                    ),
-                    child: const Text("G  Google"),
                   ),
                 ),
                 const SizedBox(height: 25),
@@ -375,7 +302,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: const Text(
                         "Sign In",
                         style: TextStyle(
-                          color: AppColors.primaryDark,
+                          color: AppColors.primaryGreen,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
